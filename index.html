@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1a">
+<title>الكبسولة الرقمية | د. محمد محسن رمضان</title>
+<meta name="description" content="دليل عربي عملي لأدوات الذكاء الاصطناعي والأمن السيبراني مع نصائح تأمين رقمية بخطوات تنفيذية. إعداد د. محمد محسن رمضان.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== الكبسولة الرقمية — design tokens ===== */
+:root{
+  --bg:#080d1a;
+  --bg-2:#0b1220;
+  --surface:#0d1526;
+  --surface-2:#111b2e;
+  --cyan:#00d4ff;
+  --purple:#7b2fff;
+  --green:#00d4aa;
+  --orange:#ffaa00;
+  --text:#ddeeff;
+  --muted:#5a7a9a;
+  --line:rgba(0,212,255,.14);
+  --line-soft:rgba(120,160,200,.12);
+  --radius:16px;
+  --nav-h:70px;
+  --shadow:0 18px 40px -22px rgba(0,0,0,.9);
+  --font-ar:'Tajawal','Segoe UI',Tahoma,sans-serif;
+  --font-en:'Orbitron','Tajawal',sans-serif;
+  --font-num:'Tajawal',ui-sans-serif,system-ui,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(123,47,255,.20), transparent 60%),
+    radial-gradient(900px 500px at 5% 0%, rgba(0,212,255,.14), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--font-ar);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0}
+.latin{font-family:var(--font-en);letter-spacing:.04em}
+.hidden{display:none !important}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+
+/* ===== البوابة: كود الفاوتشر ===== */
+#gate{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  padding:22px;
+  background:
+    radial-gradient(700px 420px at 50% 12%, rgba(0,212,255,.16), transparent 62%),
+    radial-gradient(600px 380px at 80% 90%, rgba(123,47,255,.20), transparent 60%),
+    var(--bg);
+}
+.gate-card{
+  width:100%;max-width:430px;
+  background:linear-gradient(180deg, rgba(17,27,46,.96), rgba(10,17,32,.98));
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:34px 26px 28px;
+  box-shadow:var(--shadow), 0 0 0 1px rgba(0,212,255,.05) inset;
+  text-align:center;
+  animation:pop .45s ease both;
+}
+.gate-mark{
+  width:66px;height:66px;margin:0 auto 16px;border-radius:20px;
+  display:grid;place-items:center;font-size:30px;
+  background:linear-gradient(135deg, rgba(0,212,255,.18), rgba(123,47,255,.28));
+  border:1px solid rgba(0,212,255,.35);
+  box-shadow:0 0 28px -6px rgba(0,212,255,.55);
+}
+.gate-card h1{font-size:23px;margin-bottom:6px}
+.gate-card .gate-sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.field{position:relative;margin-bottom:12px}
+.field input{
+  width:100%;padding:14px 16px;border-radius:12px;
+  background:rgba(6,12,24,.9);
+  border:1px solid rgba(0,212,255,.22);
+  color:var(--text);font-size:17px;text-align:center;
+  letter-spacing:.14em;font-family:var(--font-en);
+  transition:border-color .2s, box-shadow .2s;
+}
+.field input::placeholder{color:#33506d;letter-spacing:0;font-family:var(--font-ar);font-size:14px}
+.field input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,.14)}
+.btn{
+  border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  color:#04101f;width:100%;
+  transition:transform .18s, box-shadow .18s, filter .18s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px -14px rgba(0,212,255,.9)}
+.btn:disabled{filter:grayscale(.5) brightness(.8);cursor:progress;transform:none}
+.gate-msg{min-height:22px;margin-top:12px;font-size:14px;color:#ff6b6b}
+.gate-msg.ok{color:var(--green)}
+.gate-foot{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.9}
+.spinner{
+  display:inline-block;width:14px;height:14px;margin-inline-end:8px;
+  border:2px solid rgba(4,16,31,.35);border-top-color:#04101f;border-radius:50%;
+  animation:spin .7s linear infinite;vertical-align:-2px;
+}
+
+/* ===== شريط التنقل ===== */
+.nav{
+  position:fixed;top:0;inset-inline:0;z-index:120;height:var(--nav-h);
+  background:rgba(8,13,26,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{height:100%;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(135deg, rgba(0,212,255,.2), rgba(123,47,255,.3));
+  border:1px solid rgba(0,212,255,.32);
+}
+.brand-name{font-size:16px;font-weight:700;line-height:1.2}
+.brand-sub{font-size:11px;color:var(--muted)}
+.search{position:relative;flex:1;max-width:520px;margin-inline:auto}
+.search input{
+  width:100%;padding:11px 44px 11px 40px;border-radius:999px;
+  background:rgba(6,12,24,.92);border:1px solid var(--line);
+  color:var(--text);font-size:15px;
+}
+.search input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,.12)}
+.search .ico{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+.search .counter{
+  position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);
+  font-family:var(--font-num);font-weight:700;font-size:11.5px;color:var(--cyan);
+  background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);
+  border-radius:999px;padding:2px 9px;min-width:34px;text-align:center;
+}
+.nav-actions{display:flex;gap:8px;flex-shrink:0}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:16px;
+  background:rgba(13,21,38,.9);border:1px solid var(--line-soft);color:var(--text);
+  transition:border-color .2s,color .2s,background .2s;
+}
+.icon-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.icon-btn.on{background:rgba(0,212,255,.14);border-color:var(--cyan);color:var(--cyan)}
+
+/* ===== الهيرو ===== */
+main{padding-top:var(--nav-h)}
+.hero{padding:56px 0 26px;text-align:center}
+.hero .eyebrow{
+  display:inline-block;font-size:12px;letter-spacing:.08em;
+  color:var(--cyan);background:rgba(0,212,255,.08);
+  border:1px solid rgba(0,212,255,.22);border-radius:999px;padding:5px 14px;margin-bottom:16px;
+}
+.hero h1{font-size:clamp(28px,4.6vw,46px);margin-bottom:12px}
+.hero h1 .g{
+  background:linear-gradient(120deg,var(--cyan),var(--green) 55%,var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);max-width:720px;margin:0 auto;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.stat{
+  background:linear-gradient(180deg, rgba(17,27,46,.92), rgba(10,17,32,.94));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 16px;position:relative;overflow:hidden;
+}
+.stat::after{
+  content:'';position:absolute;inset-inline:0;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.7;
+}
+.stat .num{font-family:var(--font-en);font-size:clamp(26px,4vw,34px);font-weight:700;color:var(--cyan);display:block;line-height:1.2}
+.stat:nth-child(2) .num{color:var(--purple)}
+.stat:nth-child(3) .num{color:var(--green)}
+.stat .lbl{color:var(--muted);font-size:13px;margin-top:4px}
+
+/* ===== الفلاتر ===== */
+.filters{
+  position:sticky;top:var(--nav-h);z-index:100;
+  padding:14px 0;margin-top:18px;
+  background:linear-gradient(180deg, rgba(8,13,26,.97), rgba(8,13,26,.86));
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  white-space:nowrap;border-radius:999px;padding:7px 15px;font-size:13.5px;
+  background:rgba(13,21,38,.9);border:1px solid var(--line-soft);color:#a9c6de;
+  transition:all .18s;
+}
+.chip:hover{border-color:rgba(0,212,255,.4);color:var(--text)}
+.chip.active{
+  background:linear-gradient(135deg, rgba(0,212,255,.18), rgba(123,47,255,.22));
+  border-color:var(--cyan);color:#fff;
+}
+.chip .n{font-family:var(--font-num);font-weight:700;font-size:11.5px;color:var(--cyan);margin-inline-start:6px;opacity:.9}
+
+/* ===== الأقسام ===== */
+.section{padding:44px 0 10px}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.section-head .dot{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.section-head.sec .dot{background:var(--green);box-shadow:0 0 14px var(--green)}
+.section-head h2{font-size:clamp(20px,3vw,27px)}
+.section-head .sub{color:var(--muted);font-size:14px;flex:1 1 240px}
+.badge-count{
+  font-family:var(--font-num);font-weight:700;font-size:12.5px;color:var(--cyan);
+  border:1px solid rgba(0,212,255,.3);background:rgba(0,212,255,.08);
+  border-radius:999px;padding:3px 12px;
+}
+.section-head.sec .badge-count{color:var(--green);border-color:rgba(0,212,255,.3);background:rgba(0,212,255,.08)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px}
+.card{
+  background:linear-gradient(180deg, rgba(15,24,41,.96), rgba(9,15,28,.98));
+  border:1px solid var(--line-soft);border-radius:var(--radius);
+  padding:16px;display:flex;flex-direction:column;gap:10px;
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+  animation:rise .4s ease both;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,.42);box-shadow:0 22px 38px -26px rgba(0,212,255,.75)}
+.card-top{display:flex;align-items:flex-start;gap:10px}
+.card-ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex-shrink:0;
+  background:linear-gradient(135deg, rgba(0,212,255,.16), rgba(123,47,255,.22));
+  border:1px solid rgba(0,212,255,.2);
+}
+.section.sec .card-ico{background:linear-gradient(135deg, rgba(0,212,255,.16), rgba(0,212,255,.05));border-color:rgba(0,212,255,.22)}
+.card h3{font-size:16px;font-weight:700;letter-spacing:.01em}
+.card .cat{font-size:11.5px;color:var(--muted);margin-top:2px}
+.card p{color:#9fbdd6;font-size:13.6px;line-height:1.75;flex:1}
+.card-foot{display:flex;align-items:center;gap:8px;margin-top:2px}
+.tag{
+  font-size:11px;border-radius:999px;padding:3px 10px;border:1px solid transparent;
+}
+.tag.free{color:var(--green);background:rgba(0,212,170,.1);border-color:rgba(0,212,170,.28)}
+.tag.paid{color:var(--orange);background:rgba(255,170,0,.1);border-color:rgba(255,170,0,.28)}
+.tag.oss{color:#b78bff;background:rgba(123,47,255,.14);border-color:rgba(123,47,255,.35)}
+.visit{
+  margin-inline-start:auto;font-size:12.5px;font-weight:700;
+  padding:7px 14px;border-radius:10px;border:1px solid rgba(0,212,255,.32);
+  background:rgba(0,212,255,.1);color:var(--cyan);
+  transition:background .18s,color .18s;
+}
+.visit:hover{background:var(--cyan);color:#04101f}
+.fav{
+  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:15px;
+  background:transparent;border:1px solid var(--line-soft);color:var(--muted);
+  transition:all .18s;
+}
+.fav:hover{color:var(--orange);border-color:rgba(255,170,0,.5)}
+.fav.on{color:var(--orange);border-color:rgba(255,170,0,.55);background:rgba(255,170,0,.12)}
+
+/* ===== حالة الفراغ ===== */
+.empty{
+  text-align:center;padding:56px 20px;color:var(--muted);
+  border:1px dashed rgba(90,122,154,.35);border-radius:var(--radius);margin-top:16px;
+}
+.empty .big{font-size:34px;display:block;margin-bottom:10px;opacity:.75}
+.empty strong{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+
+/* ===== النصائح ===== */
+.tips{padding:56px 0 20px}
+.tip{
+  border:1px solid var(--line-soft);border-radius:var(--radius);
+  background:linear-gradient(180deg, rgba(15,24,41,.92), rgba(9,15,28,.96));
+  margin-bottom:12px;overflow:hidden;
+}
+.tip-head{
+  width:100%;display:flex;align-items:center;gap:12px;padding:15px 16px;
+  background:transparent;border:0;color:var(--text);text-align:start;
+}
+.tip-head:hover{background:rgba(0,212,255,.04)}
+.tip-num{
+  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+  font-family:var(--font-num);font-weight:700;font-size:13px;color:var(--cyan);
+  background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.24);
+}
+.tip-head h3{font-size:16px;flex:1}
+.tip-head .arrow{color:var(--muted);transition:transform .25s;font-size:13px}
+.tip.open .tip-head .arrow{transform:rotate(180deg)}
+.tip-body{display:none;padding:0 16px 18px}
+.tip.open .tip-body{display:block}
+.tip-body ol{margin:6px 0 0;padding-inline-start:22px;color:#a9c6de;font-size:14px}
+.tip-body ol li{margin-bottom:9px;line-height:1.85}
+.tip-body .note{
+  margin-top:10px;font-size:13px;color:#cfe4f5;
+  background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.18);
+  border-inline-start:3px solid var(--cyan);border-radius:10px;padding:10px 12px;
+}
+.tip-body code{
+  font-family:var(--font-en);font-size:12.5px;background:rgba(0,212,255,.1);
+  border-radius:6px;padding:1px 6px;color:#bff0ff;direction:ltr;display:inline-block;
+}
+
+/* ===== التذييل ===== */
+footer{
+  margin-top:60px;border-top:1px solid var(--line-soft);
+  padding:34px 0 26px;color:var(--muted);font-size:13.5px;
+}
+.foot-grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px}
+.foot-links a{
+  padding:7px 14px;border-radius:10px;border:1px solid var(--line-soft);
+  color:#a9c6de;transition:all .18s;font-size:13px;
+}
+.foot-links a:hover{border-color:var(--cyan);color:var(--cyan)}
+.copyright{margin-top:20px;text-align:center;font-size:12.5px;color:#44607c}
+
+/* ===== زر العودة للأعلى ===== */
+#toTop{
+  position:fixed;inset-inline-start:20px;bottom:20px;z-index:110;
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));color:#04101f;
+  border:0;font-size:18px;opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .25s, transform .25s;box-shadow:0 14px 30px -18px rgba(0,212,255,.9);
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+
+/* ===== توست ===== */
+#toast{
+  position:fixed;inset-inline:0;bottom:26px;margin:auto;width:max-content;max-width:90vw;
+  background:rgba(13,21,38,.97);border:1px solid var(--line);color:var(--text);
+  padding:10px 18px;border-radius:12px;font-size:13.5px;z-index:150;
+  opacity:0;transform:translateY(12px);transition:opacity .25s, transform .25s;pointer-events:none;
+}
+#toast.show{opacity:1;transform:none}
+
+
+/* ===== الأيقونات الخطية ===== */
+.ic{width:1em;height:1em;display:block}
+.brand-mark .ic,.gate-mark .ic{width:22px;height:22px;color:var(--cyan)}
+.icon-btn .ic{width:18px;height:18px}
+.icon-btn.on .ic{fill:currentColor}
+.card-ico{color:var(--cyan)}
+.section.sec .card-ico{color:var(--green)}
+.card-ico .ic{width:21px;height:21px}
+.fav .ic{width:15px;height:15px}
+.fav.on .ic{fill:currentColor}
+.visit .ic{width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-inline-start:5px}
+#toTop .ic{width:19px;height:19px}
+.empty .big{display:flex;justify-content:center;color:var(--muted)}
+.empty .big .ic{width:34px;height:34px}
+
+/* ===== الحركات ===== */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto}
+}
+
+/* ===== الموبايل ===== */
+@media (max-width:860px){
+  .brand-sub{display:none}
+  .stats{gap:10px}
+  .stat{padding:15px 10px}
+  .stat .lbl{font-size:11.5px}
+}
+@media (max-width:700px){
+  :root{--nav-h:104px}
+  .nav-inner{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:10px}
+  .search{order:3;flex:1 1 100%;max-width:none;margin:0}
+  .nav-actions{margin-inline-start:auto}
+  .hero{padding:34px 0 18px}
+  .hero p{font-size:14.5px}
+  .filters{position:static}
+  .grid{grid-template-columns:1fr}
+  .section{padding:32px 0 6px}
+  .foot-grid{flex-direction:column}
+  #toTop{inset-inline-start:14px;bottom:14px}
+}
+
+</style>
+</head>
+<body>
+<!-- ===== بوابة كود الفاوتشر ===== -->
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-mark" data-icon="shield-check"></div>
+    <h1>الكبسولة الرقمية</h1>
+    <p class="gate-sub">محتوى محمي. أدخل كود الدخول للمتابعة.</p>
+    <div class="field">
+      <input id="voucherInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+             placeholder="أدخل كود الدخول" aria-label="كود الفاوتشر">
+    </div>
+    <button class="btn" id="gateBtn" type="button">دخول</button>
+    <div class="gate-msg" id="gateMsg" role="status" aria-live="polite"></div>
+    <div class="gate-foot">
+      نسخة عامة محمية بكود دخول. المحتوى تعليمي ومتجدد.<br>
+      د. محمد محسن رمضان · أكاديمية الأهرام الدولية
+    </div>
+  </div>
+</div>
+
+<!-- ===== الموقع ===== -->
+<div id="app" class="hidden">
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="brand-mark" data-icon="shield"></div>
+        <div>
+          <div class="brand-name">الكبسولة الرقمية</div>
+          <div class="brand-sub">أدوات ونصائح بلا حشو</div>
+        </div>
+      </div>
+
+      <div class="search">
+        <span class="ico" data-icon="search"></span>
+        <input id="q" type="search" placeholder="ابحث عن أداة أو تصنيف أو كلمة..." aria-label="بحث">
+        <span class="counter" id="qcount">0</span>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="favToggle" type="button" title="المفضلة" aria-label="المفضلة"><span data-icon="star"></span></button>
+        <button class="icon-btn" id="logoutBtn" type="button" title="تسجيل الخروج" aria-label="تسجيل الخروج"><span data-icon="power"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="eyebrow">دليل عربي عملي · محدَّث ديسمبر 2026</span>
+      <h1>كل ما تحتاجه لحماية نفسك في <span class="g">العالم الرقمي</span></h1>
+      <p>
+        أدوات ذكاء اصطناعي وأمن سيبراني مُختبرة وروابطها متحقَّقة، مع نصائح تأمين مكتوبة بخطوات تنفيذية
+        تنفّذها اليوم لا تقرؤها فقط.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="num" id="statTools">0</span>
+          <span class="lbl">أداة موثّقة في الدليل</span>
+        </div>
+        <div class="stat">
+          <span class="num" id="statCats">0</span>
+          <span class="lbl">تصنيفًا يغطي الاستخدام اليومي</span>
+        </div>
+        <div class="stat">
+          <span class="num" id="statTips">0</span>
+          <span class="lbl">دليل تأمين بخطوات مرقّمة</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="filters">
+      <div class="wrap">
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+
+    <section class="section wrap" id="aiSection">
+      <div class="section-head">
+        <span class="dot"></span>
+        <h2>أدوات الذكاء الاصطناعي</h2>
+        <span class="sub">من المحادثة وتوليد الصور إلى البرمجة والأتمتة</span>
+        <span class="badge-count"><span id="aiCount">0</span> أداة</span>
+      </div>
+      <div class="grid" id="aiGrid"></div>
+    </section>
+
+    <section class="section sec wrap" id="secSection">
+      <div class="section-head sec">
+        <span class="dot"></span>
+        <h2>أدوات الأمن السيبراني</h2>
+        <span class="sub">فحص واختبار وحماية وخصوصية، بأدوات يستخدمها المحترفون فعلًا</span>
+        <span class="badge-count"><span id="secCount">0</span> أداة</span>
+      </div>
+      <div class="grid" id="secGrid"></div>
+    </section>
+
+    <div class="wrap">
+      <div class="empty hidden" id="empty">
+        <span class="big" data-icon="search"></span>
+        <strong id="emptyTitle">لا نتائج مطابقة</strong>
+        <span id="emptyText">جرّب كلمة أخرى أو اختر تصنيفًا مختلفًا.</span>
+        <div style="margin-top:16px">
+          <button class="chip" type="button" data-reset="1">إعادة ضبط البحث والفلاتر</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="tips wrap">
+      <div class="section-head">
+        <span class="dot"></span>
+        <h2>نصائح التأمين الرقمي</h2>
+        <span class="sub">كل نصيحة بخطوات مرقّمة قابلة للتنفيذ الآن</span>
+        <span class="badge-count"><span id="tipsCount">0</span> دليل</span>
+      </div>
+      <div id="tipsGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="brand" style="margin-bottom:8px">
+            <div class="brand-mark" data-icon="shield"></div>
+            <div>
+              <div class="brand-name">الكبسولة الرقمية</div>
+              <div class="brand-sub">د. محمد محسن رمضان · مدرّب أمن سيبراني وذكاء اصطناعي</div>
+            </div>
+          </div>
+          <p style="max-width:420px;color:#5a7a9a;font-size:13px">
+            المحتوى تعليمي، والروابط تُفتح في نافذة جديدة. تحقّق دائمًا من النطاق قبل إدخال أي بيانات.
+          </p>
+        </div>
+        <div class="foot-links">
+          <a href="https://www.facebook.com/Dr.MohammedMohseen/" target="_blank" rel="noopener noreferrer">صفحة فيسبوك</a>
+          <a href="https://drmohamed-mohseen.my.canva.site" target="_blank" rel="noopener noreferrer">الموقع الشخصي</a>
+        </div>
+      </div>
+      <div class="copyright">© 2026 الكبسولة الرقمية · د. محمد محسن رمضان</div>
+    </div>
+  </footer>
+
+  <button id="toTop" type="button" aria-label="العودة إلى الأعلى"><span data-icon="arrow-up"></span></button>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+window.KAPSULA_DATA = {"ai": [{"section": "ai", "id": "tda02af4f64", "name": "ChatGPT", "url": "https://chatgpt.com", "cat": "محادثة", "tag": "free", "desc": "مساعد محادثة من OpenAI يفهم العربية ويجيب عن الأسئلة، ويحلّل الملفات والصور، ويولّد الصور داخل المحادثة."}, {"section": "ai", "id": "tb6079f993e", "name": "Claude", "url": "https://claude.ai", "cat": "محادثة", "tag": "free", "desc": "مساعد من Anthropic يتفوّق في تحليل المستندات الطويلة والكتابة المنظّمة والبرمجة، ويقبل رفع ملفات PDF والصور."}, {"section": "ai", "id": "te6e550ecd4", "name": "Google Gemini", "url": "https://gemini.google.com", "cat": "محادثة", "tag": "free", "desc": "مساعد جوجل المدمج مع حسابك: يبحث في الويب، ويقرأ صورك ومستنداتك، ويولّد الصور والفيديو القصير."}, {"section": "ai", "id": "t13d99fd957", "name": "Microsoft Copilot", "url": "https://copilot.microsoft.com", "cat": "محادثة", "tag": "free", "desc": "مساعد مايكروسوفت المبني على نماذج GPT: يبحث في الويب مع المصادر، ويولّد الصور، ويعمل داخل Word وExcel."}, {"section": "ai", "id": "t9336ef9971", "name": "DeepSeek", "url": "https://chat.deepseek.com", "cat": "محادثة", "tag": "free", "desc": "نموذج صيني قوي في الرياضيات والبرمجة، وله وضع تفكير منطقي خطوة بخطوة، ومجاني للاستخدام."}, {"section": "ai", "id": "t052b330935", "name": "Grok", "url": "https://grok.com", "cat": "محادثة", "tag": "paid", "desc": "مساعد من xAI مرتبط بمنصة X، يجيب بأسلوب مباشر ويقرأ المنشورات الحديثة، ويولّد الصور."}, {"section": "ai", "id": "tf4cb1a9fbc", "name": "Qwen Chat", "url": "https://chat.qwen.ai", "cat": "محادثة", "tag": "free", "desc": "مساعد من علي بابا يدعم العربية جيدًا، ويقرأ المستندات والصور، ويولّد صورًا وفيديو قصيرًا مجانًا."}, {"section": "ai", "id": "t4ae375359c", "name": "Meta AI", "url": "https://www.meta.ai", "cat": "محادثة", "tag": "free", "desc": "مساعد ميتا داخل واتساب وإنستجرام وفيسبوك، يجيب عن الأسئلة ويولّد الصور ويحرّرها بأمر نصي."}, {"section": "ai", "id": "t4168daa291", "name": "HuggingChat", "url": "https://huggingface.co/chat", "cat": "محادثة", "tag": "oss", "desc": "واجهة محادثة مفتوحة المصدر تتيح تجربة نماذج متعددة من Hugging Face دون حساب مدفوع."}, {"section": "ai", "id": "taee8ec91f8", "name": "Kimi", "url": "https://www.kimi.com", "cat": "محادثة", "tag": "free", "desc": "مساعد من Moonshot يقرأ مستندات طويلة جدًا ويخلّصها، ويتعامل مع الروابط والملفات العربية."}, {"section": "ai", "id": "t9e373b1977", "name": "Perplexity", "url": "https://www.perplexity.ai", "cat": "بحث", "tag": "free", "desc": "محرك بحث بالذكاء الاصطناعي يجيب مع ذكر المصادر والروابط، ويصلح للتحقق من الأخبار والأرقام."}, {"section": "ai", "id": "t8a85302d7d", "name": "You.com", "url": "https://you.com", "cat": "بحث", "tag": "free", "desc": "محرك بحث ذكي يجمع نتائج الويب مع نماذج لغوية، ويسمح بمقارنة إجابات عدة نماذج في وقت واحد."}, {"section": "ai", "id": "td9093c4f68", "name": "Consensus", "url": "https://consensus.app", "cat": "بحث", "tag": "free", "desc": "محرك بحث أكاديمي يعتمد على الدراسات المحكّمة ويستخرج خلاصة ما تقوله الأبحاث عن سؤالك."}, {"section": "ai", "id": "teb920bf6b3", "name": "Elicit", "url": "https://elicit.com", "cat": "بحث", "tag": "free", "desc": "مساعد مراجعة أدبية يستخرج من الأوراق العلمية السؤال والمنهج والعيّنة والنتيجة في جدول قابل للتصدير."}, {"section": "ai", "id": "t8dba5af09d", "name": "Semantic Scholar", "url": "https://www.semanticscholar.org", "cat": "بحث", "tag": "free", "desc": "محرك بحث علمي مجاني من معهد ألن يربط الأوراق بالاستشهادات ويقترح أبحاثًا ذات صلة."}, {"section": "ai", "id": "t1b97f1a290", "name": "Scite", "url": "https://scite.ai", "cat": "بحث", "tag": "paid", "desc": "يبيّن هل الأوراق الأخرى تدعم ورقة علمية أم تعارضها، عبر تحليل سياق الاستشهادات."}, {"section": "ai", "id": "t4b79bf8e24", "name": "Connected Papers", "url": "https://www.connectedpapers.com", "cat": "بحث", "tag": "free", "desc": "يرسم خريطة بصرية للأوراق المرتبطة ببحث معيّن لتكتشف الأدبيات القريبة بسرعة."}, {"section": "ai", "id": "t142a04d5fc", "name": "NotebookLM", "url": "https://notebooklm.google.com", "cat": "بحث", "tag": "free", "desc": "يستوعب مستنداتك وملفاتك ومقاطعك ويجيب منها فقط، وينتج ملخصًا صوتيًا على شكل حوار."}, {"section": "ai", "id": "tc807213921", "name": "Wolfram Alpha", "url": "https://www.wolframalpha.com", "cat": "بحث", "tag": "free", "desc": "محرك حسابي يحل المعادلات والتفاضل والإحصاء وتحويل الوحدات، ويعرض خطوات الحل والرسوم."}, {"section": "ai", "id": "t8a97f99ddf", "name": "ResearchRabbit", "url": "https://www.researchrabbit.ai", "cat": "بحث", "tag": "free", "desc": "أداة تتبّع الأدبيات: تبني مكتبتك وتنبّهك بالأوراق الجديدة المرتبطة باهتمامك."}, {"section": "ai", "id": "t218979cac8", "name": "Grammarly", "url": "https://www.grammarly.com", "cat": "كتابة", "tag": "free", "desc": "يصحّح قواعد الإنجليزية وإملاءها وأسلوبها أثناء الكتابة في المتصفح والوورد، ويقترح صياغة أوضح."}, {"section": "ai", "id": "td707be712c", "name": "QuillBot", "url": "https://quillbot.com", "cat": "كتابة", "tag": "free", "desc": "يعيد صياغة النصوص ويلخّصها ويصحّح قواعدها، ويفيد في تحسين المسودات قبل النشر."}, {"section": "ai", "id": "tbee6486a49", "name": "DeepL", "url": "https://www.deepl.com", "cat": "كتابة", "tag": "free", "desc": "مترجم آلي دقيق في الجمل السياقية، يدعم العربية والإنجليزية ولغات أوروبية كثيرة مع ترجمة الملفات."}, {"section": "ai", "id": "t6cdcacaa76", "name": "Copy.ai", "url": "https://www.copy.ai", "cat": "كتابة", "tag": "paid", "desc": "يولّد نصوصًا تسويقية وإعلانات ورسائل بريد ووصف منتجات من وصف قصير لما تريده."}, {"section": "ai", "id": "t312ed6cb9a", "name": "Jasper", "url": "https://www.jasper.ai", "cat": "كتابة", "tag": "paid", "desc": "منصة كتابة تسويقية للفرق: قوالب للمحتوى، ونبرة علامة تجارية موحّدة، ومراجعة أسلوب."}, {"section": "ai", "id": "t8d66cdf624", "name": "Rytr", "url": "https://rytr.me", "cat": "كتابة", "tag": "free", "desc": "كاتب آلي اقتصادي ينتج فقرات ورسائل وعناوين بلغات متعددة مع ضبط النبرة والطول."}, {"section": "ai", "id": "t02906e7bfb", "name": "Wordtune", "url": "https://www.wordtune.com", "cat": "كتابة", "tag": "free", "desc": "يعيد صياغة الجملة الإنجليزية بعدة بدائل: أقصر، أوضح، أو أكثر رسمية، أثناء الكتابة."}, {"section": "ai", "id": "taa73734261", "name": "LanguageTool", "url": "https://languagetool.org", "cat": "كتابة", "tag": "free", "desc": "مدقّق قواعد وإملاء مفتوح المصدر يدعم العربية والإنجليزية، ويعمل كإضافة للمتصفح."}, {"section": "ai", "id": "tfd13781f47", "name": "Midjourney", "url": "https://www.midjourney.com", "cat": "صور", "tag": "paid", "desc": "مولّد صور فني عالي الجودة يعمل بأوامر نصية داخل موقعه أو ديسكورد، ويتفوّق في الأسلوب الجمالي."}, {"section": "ai", "id": "tb765a8b1d1", "name": "Leonardo AI", "url": "https://leonardo.ai", "cat": "صور", "tag": "free", "desc": "استوديو توليد صور بنماذج متعددة وأدوات تحرير وتوسيع للصورة، مع رصيد مجاني يومي."}, {"section": "ai", "id": "t81d0d6fe6a", "name": "Adobe Firefly", "url": "https://firefly.adobe.com", "cat": "صور", "tag": "free", "desc": "مولّد صور من أدوبي مدرَّب على محتوى مرخّص، ومدمج في فوتوشوب وإليستريتور لتعبئة الأجزاء وتوسيعها."}, {"section": "ai", "id": "t078eb582df", "name": "Ideogram", "url": "https://ideogram.ai", "cat": "صور", "tag": "free", "desc": "مولّد صور بارع في كتابة النصوص داخل الصورة، مناسب للشعارات والملصقات والبطاقات."}, {"section": "ai", "id": "tfd57727f7d", "name": "Recraft", "url": "https://www.recraft.ai", "cat": "صور", "tag": "free", "desc": "مصمّم صور متجهية وأيقونات ورسوم مسطّحة قابلة للتعديل، مع الحفاظ على هوية بصرية موحّدة."}, {"section": "ai", "id": "t165bcba729", "name": "Playground", "url": "https://playground.com", "cat": "صور", "tag": "free", "desc": "محرّر صور بالذكاء الاصطناعي: توليد، تحرير موضعي، إزالة خلفية، وتصميم منشورات."}, {"section": "ai", "id": "td96006627b", "name": "Black Forest Labs", "url": "https://bfl.ai", "cat": "صور", "tag": "oss", "desc": "مطوّرو نموذج FLUX لتوليد الصور، بأوزان مفتوحة وواجهة تجريبية دقيقة في تفاصيل النص."}, {"section": "ai", "id": "tafcc930652", "name": "Canva", "url": "https://www.canva.com", "cat": "صور", "tag": "free", "desc": "منصة تصميم شعبية فيها أدوات ذكاء اصطناعي لتوليد الصور والخلفيات وكتابة النصوص وتفريغ الخلفية."}, {"section": "ai", "id": "t992ebf8175", "name": "Krea", "url": "https://www.krea.ai", "cat": "صور", "tag": "free", "desc": "توليد وتحرير صور في الوقت الحقيقي أثناء الرسم أو الكتابة، مع تحسين الدقة والتفاصيل."}, {"section": "ai", "id": "t09cf59b5ca", "name": "Clipdrop", "url": "https://clipdrop.co", "cat": "صور", "tag": "free", "desc": "مجموعة أدوات صور سريعة: إزالة خلفية، تنظيف العناصر، تكبير الدقة، وتفريغ النص من الصور."}, {"section": "ai", "id": "t5727df705b", "name": "Upscayl", "url": "https://upscayl.org", "cat": "صور", "tag": "oss", "desc": "برنامج مفتوح المصدر لرفع دقة الصور القديمة أو الصغيرة، يعمل على جهازك دون إرسالها للإنترنت."}, {"section": "ai", "id": "td61700194c", "name": "Runway", "url": "https://runwayml.com", "cat": "فيديو", "tag": "free", "desc": "استوديو فيديو بالذكاء الاصطناعي: توليد مقاطع من نص أو صورة، وإزالة خلفية، وتحريك الكاميرا."}, {"section": "ai", "id": "tfd6fe9edf6", "name": "Pika", "url": "https://pika.art", "cat": "فيديو", "tag": "free", "desc": "توليد مقاطع فيديو قصيرة من نص أو صورة، مع تعديلات مثل تغيير الملابس أو إضافة تأثيرات."}, {"section": "ai", "id": "t1d6eda5c47", "name": "Luma Dream Machine", "url": "https://lumalabs.ai/dream-machine", "cat": "فيديو", "tag": "free", "desc": "مولّد فيديو من نص وصور بحركة كاميرا واقعية ومدة أطول نسبيًا."}, {"section": "ai", "id": "tf263e5030b", "name": "Synthesia", "url": "https://www.synthesia.io", "cat": "فيديو", "tag": "paid", "desc": "فيديو تدريبي بمذيع افتراضي ينطق نصك بلغات كثيرة، مناسب للشرح المؤسسي."}, {"section": "ai", "id": "ta50b3b0921", "name": "HeyGen", "url": "https://www.heygen.com", "cat": "فيديو", "tag": "paid", "desc": "مذيع افتراضي ودبلجة فيديو بلغات متعددة مع مزامنة الشفاه، وتحويل النص إلى فيديو."}, {"section": "ai", "id": "t9ecefd35e4", "name": "Kling AI", "url": "https://klingai.com", "cat": "فيديو", "tag": "free", "desc": "مولّد فيديو قوي في الحركة الواقعية والتحكم في المشهد، مع رصيد مجاني يومي."}, {"section": "ai", "id": "td11e92ed9c", "name": "Hailuo AI", "url": "https://hailuoai.video", "cat": "فيديو", "tag": "free", "desc": "مولّد فيديو ينتج مقاطع قصيرة بحركة سلسة من صورة أو وصف نصي."}, {"section": "ai", "id": "t1707eb8341", "name": "Descript", "url": "https://www.descript.com", "cat": "فيديو", "tag": "free", "desc": "محرّر فيديو وبودكاست يعمل بتحرير النص المكتوب: تحذف كلمة فيُحذف مقطعها، مع إزالة الحشو الصوتي."}, {"section": "ai", "id": "tccd6ad0646", "name": "CapCut", "url": "https://www.capcut.com", "cat": "فيديو", "tag": "free", "desc": "محرّر فيديو للموبايل والحاسب فيه ترجمة تلقائية وتفريغ صوتي وتأثيرات وتوليد نصوص."}, {"section": "ai", "id": "t5dd2daca06", "name": "OpusClip", "url": "https://www.opus.pro", "cat": "فيديو", "tag": "free", "desc": "يقطّع الفيديو الطويل إلى مقاطع قصيرة جاهزة للنشر مع ترجمة وتتبّع للمتحدث."}, {"section": "ai", "id": "tdfab8352bb", "name": "VEED", "url": "https://www.veed.io", "cat": "فيديو", "tag": "free", "desc": "تحرير فيديو في المتصفح مع ترجمة تلقائية وتسجيل شاشة وتحسين الصوت بضغطة."}, {"section": "ai", "id": "tdb294b56b3", "name": "ElevenLabs", "url": "https://elevenlabs.io", "cat": "صوت", "tag": "free", "desc": "توليد أصوات بشرية واقعية بلغات كثيرة بينها العربية، واستنساخ الصوت، ودبلجة الفيديو."}, {"section": "ai", "id": "t9e9db2e08f", "name": "Suno", "url": "https://suno.com", "cat": "صوت", "tag": "free", "desc": "يولّد أغنية كاملة بكلمات وغناء وآلات من وصف نصي، بأسلوب موسيقي تحدده."}, {"section": "ai", "id": "te9db615d7a", "name": "Udio", "url": "https://www.udio.com", "cat": "صوت", "tag": "free", "desc": "مولّد موسيقى وغناء من نص، مع إمكانية تمديد المقطع وتعديل أجزائه."}, {"section": "ai", "id": "tcd6a96b225", "name": "Murf AI", "url": "https://murf.ai", "cat": "صوت", "tag": "paid", "desc": "استوديو تعليق صوتي: تحويل النص إلى كلام بأصوات احترافية وضبط النبرة والسرعة والمدة."}, {"section": "ai", "id": "t7fe7e3df1f", "name": "PlayHT", "url": "https://play.ht", "cat": "صوت", "tag": "free", "desc": "مولّد كلام واقعي بواجهة برمجية، يدعم استنساخ الصوت وأصواتًا متعددة بلغات كثيرة."}, {"section": "ai", "id": "t296f1d17f3", "name": "Adobe Podcast", "url": "https://podcast.adobe.com", "cat": "صوت", "tag": "free", "desc": "ينقي تسجيل الصوت من الصدى والضجيج ويجعله كأنه مسجّل في استوديو، مع تفريغ نصي مجاني."}, {"section": "ai", "id": "t4a3141e521", "name": "OpenAI Whisper", "url": "https://github.com/openai/whisper", "cat": "صوت", "tag": "oss", "desc": "نموذج تفريغ صوتي مفتوح المصدر يدعم العربية ويحوّل الكلام إلى نص، ويعمل محليًا على جهازك."}, {"section": "ai", "id": "t7eec0ec7be", "name": "Otter.ai", "url": "https://otter.ai", "cat": "صوت", "tag": "free", "desc": "يفرّغ الاجتماعات والمحاضرات نصيًا في الوقت الحقيقي ويلخّصها ويستخرج المهام، وتركيزه على الإنجليزية."}, {"section": "ai", "id": "t3ce1e70d82", "name": "LALAL.AI", "url": "https://www.lalal.ai", "cat": "صوت", "tag": "paid", "desc": "يفصل الغناء عن الموسيقى ويعزل الآلات من أي مقطع صوتي بدقة عالية."}, {"section": "ai", "id": "ta2d570db9d", "name": "Moises", "url": "https://moises.ai", "cat": "صوت", "tag": "free", "desc": "يفصل مسارات الأغنية (غناء، طبول، بيس) ويغيّر المقام والسرعة، وهو مفيد للموسيقيين."}, {"section": "ai", "id": "tec57d26d0b", "name": "GitHub Copilot", "url": "https://github.com/features/copilot", "cat": "برمجة", "tag": "paid", "desc": "مساعد برمجة داخل محرّر الأكواد يكمل الكود ويشرحه ويكتب الاختبارات، وله طبقة محادثة."}, {"section": "ai", "id": "t94e2b6dc31", "name": "Cursor", "url": "https://cursor.com", "cat": "برمجة", "tag": "free", "desc": "محرّر أكواد مبني على VS Code مع ذكاء اصطناعي يفهم المشروع كاملًا ويعدّل ملفات متعددة."}, {"section": "ai", "id": "t4426d32484", "name": "Windsurf", "url": "https://windsurf.com", "cat": "برمجة", "tag": "free", "desc": "بيئة تطوير بمساعد ذكي ينفّذ مهامًا متسلسلة على المشروع ويصلح الأخطاء تلقائيًا."}, {"section": "ai", "id": "tbf69132f13", "name": "Replit", "url": "https://replit.com", "cat": "برمجة", "tag": "free", "desc": "بيئة برمجة سحابية فيها وكيل يبني تطبيقات كاملة وينشرها من وصف نصي."}, {"section": "ai", "id": "t1c481afa14", "name": "Lovable", "url": "https://lovable.dev", "cat": "برمجة", "tag": "free", "desc": "يبني تطبيقات ويب كاملة (واجهة وقاعدة بيانات) من وصف نصي، مع معاينة ونشر مباشر."}, {"section": "ai", "id": "t47c63cfdab", "name": "v0", "url": "https://v0.dev", "cat": "برمجة", "tag": "free", "desc": "من Vercel: يولّد واجهات React وTailwind جاهزة من وصف أو صورة، مع كود قابل للنسخ."}, {"section": "ai", "id": "t19eb78051c", "name": "Bolt", "url": "https://bolt.new", "cat": "برمجة", "tag": "free", "desc": "بيئة برمجة في المتصفح تبني وتشغّل مشروعًا كاملًا من وصف نصي، وتدعم الحزم وتنشر بضغطة."}, {"section": "ai", "id": "td57801422b", "name": "Aider", "url": "https://aider.chat", "cat": "برمجة", "tag": "oss", "desc": "مساعد برمجة في الطرفية يعدّل ملفات مستودعك مباشرة ويسجّل التغييرات في Git."}, {"section": "ai", "id": "t0d998d5fba", "name": "Continue", "url": "https://www.continue.dev", "cat": "برمجة", "tag": "oss", "desc": "إضافة مفتوحة المصدر لمحرّرات الأكواد تتيح ربط أي نموذج محلي أو سحابي للمساعدة في الكود."}, {"section": "ai", "id": "tae0df63eb9", "name": "Ollama", "url": "https://ollama.com", "cat": "برمجة", "tag": "oss", "desc": "يشغّل نماذج لغوية مفتوحة على جهازك بأمر واحد، دون إرسال بياناتك إلى أي خدمة خارجية."}, {"section": "ai", "id": "tfa159ea923", "name": "LM Studio", "url": "https://lmstudio.ai", "cat": "برمجة", "tag": "free", "desc": "واجهة رسومية لتحميل النماذج المفتوحة وتشغيلها محليًا، مع خادم متوافق مع واجهة OpenAI."}, {"section": "ai", "id": "t9564f66ddc", "name": "Hugging Face", "url": "https://huggingface.co", "cat": "برمجة", "tag": "free", "desc": "أكبر مستودع للنماذج والبيانات المفتوحة، مع مساحات تجريبية لتشغيل النماذج في المتصفح."}, {"section": "ai", "id": "t62efd4eae6", "name": "Zapier", "url": "https://zapier.com", "cat": "إنتاجية", "tag": "paid", "desc": "يربط التطبيقات ببعضها بأتمتة من نوع إذا حدث كذا نفّذ كذا، وفيه خطوات مدعومة بالذكاء الاصطناعي."}, {"section": "ai", "id": "te8a3e9180b", "name": "Make", "url": "https://www.make.com", "cat": "إنتاجية", "tag": "free", "desc": "أتمتة بصرية على شكل مخططات لربط الخدمات ونقل البيانات ومعالجتها بخطوات متعددة."}, {"section": "ai", "id": "t2b29777c0b", "name": "n8n", "url": "https://n8n.io", "cat": "إنتاجية", "tag": "oss", "desc": "أتمتة سير عمل مفتوحة المصدر تستضيفها بنفسك، مع عقد للذكاء الاصطناعي ووكلاء."}, {"section": "ai", "id": "t273d17db40", "name": "Notion AI", "url": "https://www.notion.com/product/ai", "cat": "إنتاجية", "tag": "paid", "desc": "مساعد داخل Notion يكتب ويلخّص ويجيب من صفحات فريقك وقواعد بياناته."}, {"section": "ai", "id": "tc9c4efad19", "name": "Gamma", "url": "https://gamma.app", "cat": "إنتاجية", "tag": "free", "desc": "يبني عروضًا تقديمية ومستندات وصفحات ويب من نص أو ملف، بتصميم تلقائي متجاوب."}, {"section": "ai", "id": "t4f7d2d2d25", "name": "Fireflies.ai", "url": "https://fireflies.ai", "cat": "إنتاجية", "tag": "free", "desc": "يحضر اجتماعاتك ويفرّغها ويلخّصها ويستخرج القرارات والمهام ويرسلها للفريق."}, {"section": "ai", "id": "t20e91679cb", "name": "ChatPDF", "url": "https://www.chatpdf.com", "cat": "إنتاجية", "tag": "free", "desc": "ارفع ملف PDF واسأله عنه بالعربية، فيجيب بالمقتطف ورقم الصفحة التي ورد فيها."}, {"section": "ai", "id": "t5ddce37cdf", "name": "Monica", "url": "https://monica.im", "cat": "إنتاجية", "tag": "free", "desc": "مساعد في المتصفح يجاورك في أي صفحة للتلخيص والترجمة والكتابة، ويجمع نماذج متعددة."}, {"section": "ai", "id": "taf0c936eff", "name": "Taskade", "url": "https://www.taskade.com", "cat": "إنتاجية", "tag": "free", "desc": "مساحة عمل للمهام والملاحظات بمساعد ذكاء اصطناعي يولّد الخطط والمهام الفرعية."}], "cyber": [{"section": "sec", "id": "t7dae639787", "name": "VirusTotal", "url": "https://www.virustotal.com", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "يفحص الملفات والروابط والمواقع بأكثر من سبعين محرّك مكافحة فيروسات ويربطها بنتائج مختبرات الأمان."}, {"section": "sec", "id": "t246d569978", "name": "Hybrid Analysis", "url": "https://www.hybrid-analysis.com", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "يحلّل الملفات المشبوهة في بيئة معزولة ويعرض سلوكها واتصالاتها الشبكية في تقرير مجاني."}, {"section": "sec", "id": "t3a525e3336", "name": "ANY.RUN", "url": "https://any.run", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "صندوق رملي تفاعلي تشاهد فيه سلوك الملف الخبيث مباشرة، مع نسخة مجانية للاستخدام الشخصي."}, {"section": "sec", "id": "tea8892217e", "name": "Joe Sandbox", "url": "https://www.joesandbox.com", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "تحليل آلي عميق للبرمجيات الخبيثة: العمليات وسجل النظام والشبكة ومؤشرات الاختراق."}, {"section": "sec", "id": "t5d5efaf4fd", "name": "Filescan.io", "url": "https://www.filescan.io", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "فحص سريع للملفات مع استخراج المؤشرات وتحليل الثغرات وسلوك الملف داخل تقرير واحد."}, {"section": "sec", "id": "t1d3f6266df", "name": "MetaDefender", "url": "https://metadefender.com", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "يفحص الملفات والروابط بعشرات المحركات ويعرض تفاصيل كل محرك على حدة."}, {"section": "sec", "id": "t23626e0207", "name": "Kaspersky OpenTIP", "url": "https://opentip.kaspersky.com", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "بوابة كاسبرسكي المفتوحة لفحص الملفات والروابط وعناوين IP ومعرفة سمعتها."}, {"section": "sec", "id": "t9b4f8ebbe4", "name": "urlscan.io", "url": "https://urlscan.io", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "يفتح الموقع في متصفح آمن ويصوّر ما يحدث: الطلبات والنطاقات والسكربتات المخفية."}, {"section": "sec", "id": "tcf88800925", "name": "URLVoid", "url": "https://www.urlvoid.com", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "يجمع سمعة الموقع من عشرات قواعد البيانات ويحذّرك إن كان مرتبطًا باحتيال أو برمجيات خبيثة."}, {"section": "sec", "id": "t0b24a99103", "name": "Sucuri SiteCheck", "url": "https://sitecheck.sucuri.net", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "فحص سريع لأي موقع: هل أُصيب ببرمجية خبيثة أو حقن أو انتحال، مع تقرير مجاني."}, {"section": "sec", "id": "t4c3efe8e17", "name": "Norton Safe Web", "url": "https://safeweb.norton.com", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "يعرض تقييم نورتون لسمعة الموقع وتجارب المستخدمين وتحذيرات الاحتيال."}, {"section": "sec", "id": "tf320037efe", "name": "ScamAdviser", "url": "https://www.scamadviser.com", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "يقيّم متجرًا أو موقعًا: عمر النطاق والبلد وآراء المستخدمين ومؤشرات الاحتيال."}, {"section": "sec", "id": "t1dea9e1a7a", "name": "PhishTank", "url": "https://phishtank.org", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "قاعدة بيانات مجتمعية لروابط التصيّد المعروفة، تتيح التحقق منها والإبلاغ عن الجديد."}, {"section": "sec", "id": "tc25e049b8d", "name": "URLhaus", "url": "https://urlhaus.abuse.ch", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "قائمة حيّة لروابط توزيع البرمجيات الخبيثة يحدّثها باحثون آليًا على مدار الساعة."}, {"section": "sec", "id": "t4ea5f08b00", "name": "Fortiguard", "url": "https://www.fortiguard.com/webfilter", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "يصنّف أي رابط حسب فئته (تعليمي أو احتيال أو محتوى غير لائق) قبل أن تفتحه."}, {"section": "sec", "id": "td55b774dc0", "name": "Cisco Talos", "url": "https://talosintelligence.com", "cat": "فحص الملفات والروابط", "tag": "free", "desc": "سمعة المواقع والبريد من فريق أبحاث سيسكو، مع فحص الملفات المشبوهة."}, {"section": "sec", "id": "t59c8278c21", "name": "Have I Been Pwned", "url": "https://haveibeenpwned.com", "cat": "كلمات المرور", "tag": "free", "desc": "ابحث ببريدك أو رقم هاتفك هل ظهر في تسريبات بيانات معروفة، واشترك في تنبيهات التسريب."}, {"section": "sec", "id": "ta19bbf4245", "name": "Bitwarden", "url": "https://bitwarden.com", "cat": "كلمات المرور", "tag": "free", "desc": "مدير كلمات مرور مفتوح المصدر بخطة مجانية سخية، يعمل على كل الأجهزة ويملأ الحقول تلقائيًا."}, {"section": "sec", "id": "t5c49bc489f", "name": "1Password", "url": "https://1password.com", "cat": "كلمات المرور", "tag": "paid", "desc": "مدير كلمات مرور للمستخدم والفرق مع مفتاح أمان مادي ومشاركة آمنة وسجل تدقيق."}, {"section": "sec", "id": "t7480ad1c24", "name": "KeePassXC", "url": "https://keepassxc.org", "cat": "كلمات المرور", "tag": "oss", "desc": "مدير كلمات مرور مفتوح المصدر يحفظ القاعدة محليًا في ملف مشفّر تملكه وحدك."}, {"section": "sec", "id": "t30ff199ec8", "name": "Proton Pass", "url": "https://proton.me/pass", "cat": "كلمات المرور", "tag": "free", "desc": "مدير كلمات مرور مشفّر من بروتون، مع مرادفات بريد تخفي عنوانك الحقيقي."}, {"section": "sec", "id": "t087794e097", "name": "Dashlane", "url": "https://www.dashlane.com", "cat": "كلمات المرور", "tag": "paid", "desc": "مدير كلمات مرور فيه تنبيهات اختراق وتقارير صحة كلمات المرور وتعبئة تلقائية."}, {"section": "sec", "id": "t13deef833d", "name": "NordPass", "url": "https://nordpass.com", "cat": "كلمات المرور", "tag": "free", "desc": "مدير كلمات مرور سهل الاستخدام مع فحص للتسريبات وقاعدة بيانات مشفّرة."}, {"section": "sec", "id": "tb6f46410e3", "name": "Password Monster", "url": "https://www.passwordmonster.com", "cat": "كلمات المرور", "tag": "free", "desc": "يقدّر زمن كسر كلمة المرور ويبيّن نقاط ضعفها، دون أن يرسل الكلمة إلى أي جهة."}, {"section": "sec", "id": "tfeb9b12b5d", "name": "Mozilla Monitor", "url": "https://monitor.mozilla.org", "cat": "كلمات المرور", "tag": "free", "desc": "يراقب تسريبات بريدك ويعطيك خطوات إصلاح مرتّبة لكل تسريب، من مؤسسة موزيلا."}, {"section": "sec", "id": "t33e45bcba4", "name": "CrackStation", "url": "https://crackstation.net", "cat": "كلمات المرور", "tag": "free", "desc": "يكشف كلمات المرور من بصماتها لمجموعة ضخمة من القواميس، مفيد للتحقق من قوة التخزين."}, {"section": "sec", "id": "t09f52284dd", "name": "Ente Auth", "url": "https://ente.io/auth", "cat": "المصادقة الثنائية", "tag": "oss", "desc": "تطبيق رموز مصادقة ثنائية مفتوح المصدر مع نسخ احتياطي مشفّر ومزامنة بين الأجهزة."}, {"section": "sec", "id": "td15ad74a22", "name": "Aegis Authenticator", "url": "https://getaegis.app", "cat": "المصادقة الثنائية", "tag": "oss", "desc": "تطبيق رموز تحقق لأندرويد مفتوح المصدر مع نسخ احتياطي محلي مشفّر وتصدير آمن."}, {"section": "sec", "id": "ted2c41b831", "name": "2FAS", "url": "https://2fas.com", "cat": "المصادقة الثنائية", "tag": "oss", "desc": "تطبيق مصادقة مفتوح المصدر بمزامنة سحابية اختيارية وإضافة للمتصفح."}, {"section": "sec", "id": "tf5e9ceea88", "name": "Yubico", "url": "https://www.yubico.com", "cat": "المصادقة الثنائية", "tag": "paid", "desc": "مفاتيح أمان مادية تحمي الحساب حتى لو سُرقت كلمة المرور، وتدعم معيار FIDO2."}, {"section": "sec", "id": "tddf3e53e2f", "name": "Authy", "url": "https://authy.com", "cat": "المصادقة الثنائية", "tag": "free", "desc": "تطبيق رموز مصادقة يعمل على عدة أجهزة مع نسخ احتياطي مشفّر."}, {"section": "sec", "id": "td1caf4b5e3", "name": "CyberChef", "url": "https://gchq.github.io/CyberChef/", "cat": "التشفير", "tag": "oss", "desc": "مختبر تشفير وترميز في المتصفح: فك Base64 وتحليل البصمات وفك الضغط وتنفيذ سلاسل عمليات مركّبة."}, {"section": "sec", "id": "td4be297e5a", "name": "dCode", "url": "https://www.dcode.fr/en", "cat": "التشفير", "tag": "free", "desc": "أدوات فك شفرات وألغاز تاريخية ورياضية وترميزات، مع شرح طريقة الحل خطوة بخطوة."}, {"section": "sec", "id": "t6801ab7925", "name": "Cryptomator", "url": "https://cryptomator.org", "cat": "التشفير", "tag": "oss", "desc": "يشفّر ملفاتك قبل رفعها إلى السحابة، فيبقى المحتوى غير مقروء حتى لمزوّد الخدمة."}, {"section": "sec", "id": "t29c1ec0b58", "name": "VeraCrypt", "url": "https://www.veracrypt.fr", "cat": "التشفير", "tag": "oss", "desc": "تشفير أقراص وأوعية كاملة بمستوى مؤسسي، وهو بديل مفتوح المصدر لـ BitLocker."}, {"section": "sec", "id": "tead9ff885d", "name": "GnuPG", "url": "https://gnupg.org", "cat": "التشفير", "tag": "oss", "desc": "يشفّر البريد والملفات ويوقّعها رقميًا وفق معيار OpenPGP."}, {"section": "sec", "id": "t23391eec96", "name": "7-Zip", "url": "https://www.7-zip.org", "cat": "التشفير", "tag": "oss", "desc": "أرشفة وضغط مع تشفير AES-256 للملفات والنسخ الاحتياطية بكلمة مرور قوية."}, {"section": "sec", "id": "t56935abf70", "name": "age", "url": "https://age-encryption.org", "cat": "التشفير", "tag": "oss", "desc": "أداة تشفير حديثة وبسيطة للملفات بمفاتيح عامة، بديل عملي لـ GPG في النسخ الاحتياطي."}, {"section": "sec", "id": "t83994bae68", "name": "Wireshark", "url": "https://www.wireshark.org", "cat": "الشبكات", "tag": "oss", "desc": "محلّل حزم الشبكة الأول: يعرض كل حزمة تمرّ على جهازك ويفكّ بروتوكولاتها لتحليلها."}, {"section": "sec", "id": "t49e2836ed3", "name": "Nmap", "url": "https://nmap.org", "cat": "الشبكات", "tag": "oss", "desc": "ماسح المنافذ والشبكات المعياري لمعرفة الأجهزة والخدمات المفتوحة على أي شبكة."}, {"section": "sec", "id": "t2ba60b17f8", "name": "Fing", "url": "https://www.fing.com", "cat": "الشبكات", "tag": "free", "desc": "تطبيق يكتشف كل جهاز على شبكتك المنزلية ويعرض اسمه ونوعه ومنافذه المفتوحة."}, {"section": "sec", "id": "tf3e1549d6b", "name": "Angry IP Scanner", "url": "https://angryip.org", "cat": "الشبكات", "tag": "oss", "desc": "ماسح سريع لعناوين IP والمنافذ يعمل على ويندوز ولينكس وماك بلا تثبيت معقّد."}, {"section": "sec", "id": "t0616d426bd", "name": "Ping.eu", "url": "https://ping.eu", "cat": "الشبكات", "tag": "free", "desc": "أدوات شبكة من المتصفح: ping وtraceroute وwhois واستعلامات DNS والتحقق من المنافذ."}, {"section": "sec", "id": "td9a93b5b0c", "name": "Cloudflare Radar", "url": "https://radar.cloudflare.com", "cat": "الشبكات", "tag": "free", "desc": "إحصاءات حيّة عن الإنترنت: الانقطاعات والهجمات واتجاهات حركة المرور عالميًا."}, {"section": "sec", "id": "t38105c6e99", "name": "Downdetector", "url": "https://downdetector.com", "cat": "الشبكات", "tag": "free", "desc": "يعرض بلاغات انقطاع الخدمات (واتساب، فيسبوك، البنوك) في الوقت الحقيقي حسب بلدك."}, {"section": "sec", "id": "t02e82ffaef", "name": "Shodan", "url": "https://www.shodan.io", "cat": "الشبكات", "tag": "free", "desc": "محرك بحث للأجهزة المتصلة بالإنترنت: كاميرات وخوادم وراوترات ومنافذها المكشوفة."}, {"section": "sec", "id": "t8717dd8793", "name": "Censys", "url": "https://search.censys.io", "cat": "الشبكات", "tag": "free", "desc": "محرك بحث للشهادات والأجهزة والخدمات المكشوفة على الإنترنت، موجّه للباحثين في الأمن."}, {"section": "sec", "id": "td3c6b4d253", "name": "SecurityTrails", "url": "https://securitytrails.com", "cat": "الشبكات", "tag": "paid", "desc": "سجل تاريخي لبيانات DNS والنطاقات وعناوين IP، مفيد في تحقيقات الانتحال والاحتيال."}, {"section": "sec", "id": "t36d9fda170", "name": "crt.sh", "url": "https://crt.sh", "cat": "الشبكات", "tag": "free", "desc": "يبحث في سجلات شهادات SSL العامة ليكشف النطاقات الفرعية المرتبطة بموقع."}, {"section": "sec", "id": "t1886e8b7bd", "name": "DNSdumpster", "url": "https://dnsdumpster.com", "cat": "الشبكات", "tag": "free", "desc": "يجمع سجلات DNS والنطاقات الفرعية ويرسم خريطة للبنية التحتية للموقع."}, {"section": "sec", "id": "t30519371dd", "name": "ViewDNS", "url": "https://viewdns.info", "cat": "الشبكات", "tag": "free", "desc": "مجموعة أدوات DNS: تاريخ النطاق ومالكه وسجلاته وعكس عنوان IP."}, {"section": "sec", "id": "t308ea32aa2", "name": "MXToolbox", "url": "https://mxtoolbox.com", "cat": "الشبكات", "tag": "free", "desc": "يفحص إعدادات البريد والنطاق: SPF وDKIM وDMARC والقوائم السوداء."}, {"section": "sec", "id": "t71f2a62b7d", "name": "HackerTarget", "url": "https://hackertarget.com", "cat": "الشبكات", "tag": "free", "desc": "أدوات فحص مجانية عبر المتصفح: منافذ مفتوحة واستعلامات DNS وبحث عن ثغرات معروفة."}, {"section": "sec", "id": "t8bcc198a5d", "name": "Qualys SSL Labs", "url": "https://www.ssllabs.com/ssltest/", "cat": "الشبكات", "tag": "free", "desc": "يقيّم إعداد شهادة SSL للموقع من A إلى F ويكشف نقاط الضعف في التشفير."}, {"section": "sec", "id": "t027ec54577", "name": "Security Headers", "url": "https://securityheaders.com", "cat": "الشبكات", "tag": "free", "desc": "يقيّم ترويسات الأمان في موقعك ويعطي درجة ووصايا مرتّبة بالأهمية."}, {"section": "sec", "id": "t5f5d67b777", "name": "Mozilla Observatory", "url": "https://observatory.mozilla.org", "cat": "الشبكات", "tag": "free", "desc": "يفحص إعدادات أمان الموقع العامة ويقترح تحسينات عملية بالترتيب."}, {"section": "sec", "id": "t65f3d9f76c", "name": "MalwareBazaar", "url": "https://bazaar.abuse.ch", "cat": "تحليل البرمجيات الخبيثة", "tag": "free", "desc": "مستودع عيّنات برمجيات خبيثة حديثة مع بصماتها وتصنيفاتها، مفتوح للباحثين."}, {"section": "sec", "id": "tda3e059737", "name": "ThreatFox", "url": "https://threatfox.abuse.ch", "cat": "تحليل البرمجيات الخبيثة", "tag": "free", "desc": "قاعدة مؤشرات اختراق مفتوحة: عناوين ونطاقات تستخدمها عائلات البرمجيات الخبيثة."}, {"section": "sec", "id": "tf232c88df8", "name": "AlienVault OTX", "url": "https://otx.alienvault.com", "cat": "تحليل البرمجيات الخبيثة", "tag": "free", "desc": "مجتمع مفتوح لمؤشرات التهديد، تبحث فيه بعنوان IP أو نطاق أو بصمة ملف."}, {"section": "sec", "id": "t415440e415", "name": "Triage", "url": "https://tria.ge", "cat": "تحليل البرمجيات الخبيثة", "tag": "free", "desc": "صندوق رملي حديث يعرض تقريرًا سلوكيًا مفصّلًا عن الملف المشبوه ونشاطه الشبكي."}, {"section": "sec", "id": "t28f9866c09", "name": "Ghidra", "url": "https://ghidra-sre.org", "cat": "تحليل البرمجيات الخبيثة", "tag": "oss", "desc": "أداة هندسة عكسية من NSA لتفكيك البرامج وفهم منطقها دون كود المصدر."}, {"section": "sec", "id": "ta9b8d0e4c3", "name": "x64dbg", "url": "https://x64dbg.com", "cat": "تحليل البرمجيات الخبيثة", "tag": "oss", "desc": "مصحّح أخطاء ويندوز مفتوح المصدر لتتبّع تنفيذ البرامج المشبوهة خطوة بخطوة."}, {"section": "sec", "id": "t9003e7c644", "name": "Detect It Easy", "url": "https://github.com/horsicq/Detect-It-Easy", "cat": "تحليل البرمجيات الخبيثة", "tag": "oss", "desc": "يكشف نوع الملف ونظام الحماية والتغليف قبل التحليل العميق."}, {"section": "sec", "id": "t02fa11820d", "name": "PEStudio", "url": "https://www.winitor.com", "cat": "تحليل البرمجيات الخبيثة", "tag": "free", "desc": "يفحص ملفات ويندوز التنفيذية ويستخرج مؤشراتها دون تشغيلها على الجهاز."}, {"section": "sec", "id": "t6096b80640", "name": "Burp Suite", "url": "https://portswigger.net/burp", "cat": "اختبار الاختراق", "tag": "free", "desc": "أداة اختبار تطبيقات الويب المعيارية: اعتراض الطلبات والفحص الآلي وتحليل الثغرات."}, {"section": "sec", "id": "taa41520ffc", "name": "OWASP ZAP", "url": "https://www.zaproxy.org", "cat": "اختبار الاختراق", "tag": "oss", "desc": "وكيل فحص أمني مفتوح المصدر لتطبيقات الويب، يناسب المبتدئ والمحترف."}, {"section": "sec", "id": "t1ec30b3f23", "name": "Nessus", "url": "https://www.tenable.com/products/nessus", "cat": "اختبار الاختراق", "tag": "paid", "desc": "ماسح ثغرات مؤسسي يفحص الأجهزة والشبكات ويصنّف الثغرات بدرجة خطورتها."}, {"section": "sec", "id": "t46e0f1da4e", "name": "Greenbone", "url": "https://www.greenbone.net", "cat": "اختبار الاختراق", "tag": "oss", "desc": "منصة فحص ثغرات مفتوحة المصدر للشبكات والخوادم، تُعرف بـ OpenVAS."}, {"section": "sec", "id": "t4682f19a4b", "name": "Nikto", "url": "https://cirt.net/Nikto2", "cat": "اختبار الاختراق", "tag": "oss", "desc": "ماسح سريع لخوادم الويب يكشف الملفات الخطرة والإعدادات القديمة والثغرات المعروفة."}, {"section": "sec", "id": "t0a156f3e70", "name": "sqlmap", "url": "https://sqlmap.org", "cat": "اختبار الاختراق", "tag": "oss", "desc": "أداة آلية لكشف واستغلال ثغرات حقن SQL في المواقع المخوّل لك باختبارها."}, {"section": "sec", "id": "t3e7488fe9a", "name": "Metasploit", "url": "https://www.metasploit.com", "cat": "اختبار الاختراق", "tag": "oss", "desc": "إطار اختبار اختراق يضم استغلالات جاهزة وإدارة جلسات، وله نسخة مجانية."}, {"section": "sec", "id": "tdd51ecc495", "name": "Kali Linux", "url": "https://www.kali.org", "cat": "اختبار الاختراق", "tag": "oss", "desc": "توزيعة لينكس مخصّصة للاختبار الأمني تجمع مئات الأدوات جاهزة للعمل."}, {"section": "sec", "id": "t9ddff5d625", "name": "Proton Mail", "url": "https://proton.me/mail", "cat": "الخصوصية", "tag": "free", "desc": "بريد مشفّر من طرف إلى طرف من بروتون بسويسرا، مع تقويم ودرايف في نفس الحساب."}, {"section": "sec", "id": "tf0696cbad8", "name": "Tuta", "url": "https://tuta.com", "cat": "الخصوصية", "tag": "free", "desc": "بريد مشفّر ألماني سريع يعتمد التشفير الكامل ولا يعتمد على خدمات جوجل."}, {"section": "sec", "id": "t1d6daed2e9", "name": "Signal", "url": "https://signal.org", "cat": "الخصوصية", "tag": "oss", "desc": "مراسلة مشفّرة من طرف إلى طرف مع مكالمات صوتية وفيديو، ولا تجمع بيانات وصفية تقريبًا."}, {"section": "sec", "id": "t63b20b2a6a", "name": "SimpleLogin", "url": "https://simplelogin.io", "cat": "الخصوصية", "tag": "free", "desc": "يولّد عناوين بريد بديلة تحمي بريدك الحقيقي وتكشف من يسرب عنوانك."}, {"section": "sec", "id": "tc0df2dc8b4", "name": "Mullvad VPN", "url": "https://mullvad.net", "cat": "الخصوصية", "tag": "paid", "desc": "شبكة افتراضية خاصة بلا بريد ولا حساب: رقم فقط، وسياسة صريحة بعدم تسجيل النشاط."}, {"section": "sec", "id": "t67ecd6d89a", "name": "Proton VPN", "url": "https://protonvpn.com", "cat": "الخصوصية", "tag": "free", "desc": "شبكة افتراضية خاصة بخطة مجانية محدودة وخطط مدفوعة بسرعة عالية وسياسة لا سجلات."}, {"section": "sec", "id": "t54abcf5ab5", "name": "Tor Project", "url": "https://www.torproject.org", "cat": "الخصوصية", "tag": "oss", "desc": "متصفح يخفي عنوانك عبر شبكة توزيعية، وهو الأقوى للخصوصية وأبطأ في التصفح."}, {"section": "sec", "id": "t18664f0133", "name": "Brave", "url": "https://brave.com", "cat": "الخصوصية", "tag": "oss", "desc": "متصفح يمنع الإعلانات والمتتبعات افتراضيًا، وفيه بحث خاص ومكافآت اختيارية."}, {"section": "sec", "id": "ta9da601b57", "name": "Firefox", "url": "https://www.mozilla.org/firefox/", "cat": "الخصوصية", "tag": "oss", "desc": "متصفح مفتوح المصدر من مؤسسة غير ربحية، مرن في إعدادات الخصوصية والإضافات."}, {"section": "sec", "id": "t5953e5c5a7", "name": "DuckDuckGo", "url": "https://duckduckgo.com", "cat": "الخصوصية", "tag": "free", "desc": "محرك بحث لا يتتبّع استعلاماتك ولا يبني ملفًا عنك، مع تطبيق حماية للهاتف."}, {"section": "sec", "id": "tba5d067b68", "name": "Startpage", "url": "https://www.startpage.com", "cat": "الخصوصية", "tag": "free", "desc": "يعرض نتائج جوجل دون تسجيل استعلاماتك أو عنوانك، مع وكيل تصفح للصفحات."}, {"section": "sec", "id": "t7b9975b90c", "name": "Privacy Guides", "url": "https://www.privacyguides.org", "cat": "الخصوصية", "tag": "free", "desc": "مرجع مستقل يراجع الأدوات ويوصي بالموثوق لحماية الخصوصية، وفيه ترجمة عربية."}, {"section": "sec", "id": "tf812833a50", "name": "JustDeleteMe", "url": "https://justdeleteme.xyz", "cat": "الخصوصية", "tag": "free", "desc": "دليل مباشر لروابط حذف حسابك من مئات الخدمات وتقييم سهولة الحذف."}, {"section": "sec", "id": "tb7beb80128", "name": "Privacy Badger", "url": "https://privacybadger.org", "cat": "الخصوصية", "tag": "oss", "desc": "إضافة من مؤسسة EFF تمنع المتتبعات التي تتابعك عبر المواقع تلقائيًا."}, {"section": "sec", "id": "tf4250aee72", "name": "uBlock Origin", "url": "https://ublockorigin.com", "cat": "الخصوصية", "tag": "oss", "desc": "مانع إعلانات ومتتبعات خفيف وفعّال يعمل على المتصفحات الرئيسية."}, {"section": "sec", "id": "tecbdcde7a8", "name": "ExifTool", "url": "https://exiftool.org", "cat": "الخصوصية", "tag": "oss", "desc": "يقرأ ويحذف البيانات الوصفية من الصور (الموقع والجهاز والوقت) قبل نشرها."}, {"section": "sec", "id": "t1e91e357aa", "name": "OnionShare", "url": "https://onionshare.org", "cat": "الخصوصية", "tag": "oss", "desc": "مشاركة ملفات ودردشة واستضافة موقع مؤقت عبر شبكة Tor دون خادم أو حساب."}, {"section": "sec", "id": "td578213f0a", "name": "Google Family Link", "url": "https://families.google.com/familylink/", "cat": "حماية الأطفال", "tag": "free", "desc": "يربط حساب طفلك بحسابك لتحديد وقت الشاشة والموافقة على التطبيقات ومعرفة موقعه."}, {"section": "sec", "id": "td87865653a", "name": "Microsoft Family Safety", "url": "https://account.microsoft.com/family", "cat": "حماية الأطفال", "tag": "free", "desc": "وقت شاشة وتصفية محتوى وتقارير نشاط لأجهزة ويندوز وإكس بوكس وأندرويد."}, {"section": "sec", "id": "tf525d988d9", "name": "Qustodio", "url": "https://www.qustodio.com", "cat": "حماية الأطفال", "tag": "paid", "desc": "مراقبة شاملة للأبناء: تصفية وحدود زمنية وتتبّع موقع وتنبيهات على السلوك."}, {"section": "sec", "id": "t1e045c9c49", "name": "Net Nanny", "url": "https://www.netnanny.com", "cat": "حماية الأطفال", "tag": "paid", "desc": "تصفية محتوى بالذكاء الاصطناعي وتحكّم في التطبيقات مع تقارير واضحة للأهل."}, {"section": "sec", "id": "tbe0ba70a5e", "name": "Bark", "url": "https://www.bark.us", "cat": "حماية الأطفال", "tag": "paid", "desc": "يراقب الرسائل والتطبيقات وينبّه الأهل عند مخاطر مثل التنمّر أو التحرّش دون قراءة كل شيء."}, {"section": "sec", "id": "t3be8cf6b66", "name": "Internet Matters", "url": "https://www.internetmatters.org", "cat": "حماية الأطفال", "tag": "free", "desc": "إرشادات عملية للأهل حسب عمر الطفل ونوع الجهاز، بخطط إعداد خطوة بخطوة."}, {"section": "sec", "id": "tcdaf2ddda5", "name": "Common Sense Media", "url": "https://www.commonsensemedia.org", "cat": "حماية الأطفال", "tag": "free", "desc": "تقييمات للألعاب والتطبيقات والأفلام حسب العمر والمحتوى، مع نصائح أسرية."}, {"section": "sec", "id": "td19992094a", "name": "NCMEC Cybertipline", "url": "https://report.cybertip.org", "cat": "حماية الأطفال", "tag": "free", "desc": "قناة الإبلاغ الرسمية عن استغلال الأطفال على الإنترنت، من المركز الوطني الأمريكي."}, {"section": "sec", "id": "t1f20c5ee78", "name": "TryHackMe", "url": "https://tryhackme.com", "cat": "التعلّم والأخبار", "tag": "free", "desc": "مسارات تعليمية تفاعلية في الأمن السيبراني بغرف عملية تبدأ من الصفر."}, {"section": "sec", "id": "t6128ebaccd", "name": "Hack The Box", "url": "https://www.hackthebox.com", "cat": "التعلّم والأخبار", "tag": "free", "desc": "منصة تحديات واختبارات اختراق واقعية مع أكاديمية ومسارات وظيفية."}, {"section": "sec", "id": "ta5fd83d13a", "name": "PortSwigger Academy", "url": "https://portswigger.net/web-security", "cat": "التعلّم والأخبار", "tag": "free", "desc": "أكاديمية مجانية لتعلّم ثغرات الويب بتجارب عملية داخل المتصفح."}, {"section": "sec", "id": "tbe578474bb", "name": "OWASP Top 10", "url": "https://owasp.org/Top10/", "cat": "التعلّم والأخبار", "tag": "free", "desc": "القائمة المرجعية لأخطر عشر ثغرات في تطبيقات الويب، بأمثلة وطرق حماية."}, {"section": "sec", "id": "t9d033f511b", "name": "OverTheWire", "url": "https://overthewire.org", "cat": "التعلّم والأخبار", "tag": "free", "desc": "ألعاب حرب (wargames) لتعلّم لينكس والأمن عبر تحديات متدرجة الصعوبة."}, {"section": "sec", "id": "tc7c5e796e4", "name": "CyberDefenders", "url": "https://cyberdefenders.org", "cat": "التعلّم والأخبار", "tag": "free", "desc": "تدريبات تحليل جنائي ودفاع رقمي بسيناريوهات حقيقية مجانية."}, {"section": "sec", "id": "t116c42290a", "name": "LetsDefend", "url": "https://letsdefend.io", "cat": "التعلّم والأخبار", "tag": "free", "desc": "محاكاة عمل مركز عمليات أمنية مع تنبيهات وقضايا تحتاج تحقيقًا وحلًا."}, {"section": "sec", "id": "t6240cadd1f", "name": "picoCTF", "url": "https://picoctf.org", "cat": "التعلّم والأخبار", "tag": "free", "desc": "مسابقة ومسارات تمهيدية مجانية لتعلّم الأمن بالممارسة، من جامعة كارنيجي ميلون."}, {"section": "sec", "id": "t2f8a87276d", "name": "CISA", "url": "https://www.cisa.gov", "cat": "التعلّم والأخبار", "tag": "free", "desc": "وكالة الأمن السيبراني الأمريكية: تحذيرات وإرشادات وأدوات فحص مجانية."}, {"section": "sec", "id": "t6b5e53f4a0", "name": "Stay Safe Online", "url": "https://staysafeonline.org", "cat": "التعلّم والأخبار", "tag": "free", "desc": "مصادر توعية للمستخدم والأسرة والشركات الصغيرة بأسلوب مبسّط وقابل للتطبيق."}, {"section": "sec", "id": "t562a1f0e8b", "name": "Krebs on Security", "url": "https://krebsonsecurity.com", "cat": "التعلّم والأخبار", "tag": "free", "desc": "مدونة برايان كريبس: تحقيقات معمّقة في الاختراقات والاحتيال اليومي."}, {"section": "sec", "id": "tc25ba8b917", "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com", "cat": "التعلّم والأخبار", "tag": "free", "desc": "أخبار الأمن والبرمجيات الخبيثة مع أدوات إزالة وشرح للثغرات الجديدة."}, {"section": "sec", "id": "t97ee16e199", "name": "The Hacker News", "url": "https://thehackernews.com", "cat": "التعلّم والأخبار", "tag": "free", "desc": "تغطية سريعة للثغرات والاختراقات والتحذيرات العاجلة يوميًا."}, {"section": "sec", "id": "t34a4e162db", "name": "SANS ISC", "url": "https://isc.sans.edu", "cat": "التعلّم والأخبار", "tag": "free", "desc": "مركز عمليات الإنترنت من SANS: حالة التهديدات الحالية وتحليلات يومية."}, {"section": "sec", "id": "t976b79c5d0", "name": "Parrot OS", "url": "https://parrotsec.org", "cat": "التعلّم والأخبار", "tag": "oss", "desc": "توزيعة لينكس للأمن والخصوصية بديل أخف لكالي، فيها أدوات تحليل وحماية جاهزة."}, {"section": "sec", "id": "tfbe005f35c", "name": "Google Security Checkup", "url": "https://myaccount.google.com/security-checkup", "cat": "حماية الحسابات", "tag": "free", "desc": "فحص شامل لحساب جوجل: الأجهزة وطرق الاسترداد والأذونات والتنبيهات الأمنية."}, {"section": "sec", "id": "t0506344930", "name": "Microsoft Account Security", "url": "https://account.microsoft.com/security", "cat": "حماية الحسابات", "tag": "free", "desc": "إدارة أمان حساب مايكروسوفت: المصادقة والأجهزة وسجل النشاط المشبوه."}]};
+window.KAPSULA_TIPS = [{"icon": "🔑", "title": "كلمات المرور ومدير كلمات المرور", "steps": ["اختر مدير كلمات مرور واحدًا وثبّته على كل أجهزتك (Bitwarden أو 1Password أو KeePassXC). لا تحفظ كلمات المرور في ملاحظات الهاتف أو ملف إكسل أو ورقة ملصقة على الشاشة.", "اكتب كلمة مرور رئيسية (Master Password) من أربع إلى خمس كلمات عشوائية غير مترابطة، لا تقل عن 16 حرفًا، واحفظها في مكان مادي آمن. هذه الكلمة لا تُحفظ في أي موقع ولا تُرسل لأحد.", "ولّد لكل حساب كلمة مرور عشوائية بطول 16 حرفًا أو أكثر مع حروف كبيرة وصغيرة وأرقام ورموز، من داخل المدير نفسه، ولا تعِد استخدام كلمة مرور في حسابين أبدًا.", "افتح haveibeenpwned.com واكتب بريدك، ثم اشترك في خدمة التنبيهات (Notify me). أي حساب ظهر في تسريب تُغيَّر كلمة مروره فورًا مع تفعيل المصادقة الثنائية.", "فعّل قفل المدير بعد دقيقتين من عدم الاستخدام، وفعّل فتحه ببصمة أو بـ PIN على الهاتف، وأوقف الحفظ التلقائي على الأجهزة المشتركة.", "صدّر نسخة احتياطية مشفّرة من قاعدة المدير واحفظها على قرص خارجي أو في سحابة خاصة، لأن ضياع القاعدة يعني ضياع كل الحسابات.", "استخدم عبارات مرور طويلة (Passphrase) للحساب الرئيسي للبريد وللجهاز: أربع كلمات عشوائية مثل «مطر-سرو-نحاس-742» أسهل تذكّرًا وأقوى من Tr0ub4dor&3.", "راجع تقرير صحة كلمات المرور في المدير مرة كل ثلاثة أشهر، وأصلح كل كلمة مكرّرة أو ضعيفة أو قديمة يظهرها التقرير."], "note": "قاعدة عملية: إن كانت كلمة المرور يمكن حفظها في رأسك بسهولة، فهي ليست قوية. المدير يحفظها عنك، وأنت تحفظ كلمة واحدة فقط."}, {"icon": "🛡️", "title": "المصادقة الثنائية (2FA): الفرق بين الحماية والديكور", "steps": ["افتح إعدادات الأمان في كل حساب مهم (البريد، البنك، فيسبوك، واتساب، إنستجرام، جوجل، مايكروسوفت، آبل) وفعّل التحقق بخطوتين يدويًا، ولا تعتمد على رسائل SMS إن كان هناك بديل.", "ثبّت تطبيق رموز على الهاتف (Ente Auth أو Aegis أو 2FAS) وامسح رمز QR من صفحة إعدادات الحساب، ثم اكتب الرمز المكوّن من 6 أرقام للتأكيد.", "احفظ رموز الاسترداد (Recovery Codes) العشرة في مكان مادي آمن أو في خزنة مشفّرة، فهي الطريق الوحيد للدخول لو ضاع الهاتف.", "للحسابات الحساسة (البريد الأساسي، البنك، مدير كلمات المرور) أضف مفتاح أمان مادي مثل YubiKey وسجّله مرتين: مفتاح أساسي ومفتاح احتياطي في مكان آخر.", "في جوجل: myaccount.google.com ← الأمان ← التحقق بخطوتين، ثم اختر «مفتاح مرور» (Passkey) أو تطبيقًا، واحذف رقم الهاتف القديم من طرق الاسترداد.", "في واتساب: الإعدادات ← الحساب ← التحقق بخطوتين ← تفعيل، وأدخل PIN من ستة أرقام لا يعرفه أحد، مع بريد استرداد صحيح.", "في فيسبوك وإنستجرام: الإعدادات ← الأمان وتسجيل الدخول ← المصادقة الثنائية ← تطبيق المصادقة، ثم راجع «الأجهزة التي سجّلت الدخول» واحذف كل جهاز لا تعرفه.", "راجع كل ستة أشهر قائمة «الأجهزة الموثوقة» و«الجلسات النشطة» في كل حساب، واخرج من كل جلسة لا تخصك."], "note": "لا تُرسل رمز التحقق لأي شخص مهما كان السبب، ولا تدخله في موقع وصلت إليه من رابط. موظفو الشركات الحقيقية لا يطلبون الرمز أبدًا."}, {"icon": "🔄", "title": "تحديثات النظام والتطبيقات", "steps": ["فعّل التحديث التلقائي في الهاتف: أندرويد ← الإعدادات ← النظام ← تحديثات النظام؛ آيفون ← الإعدادات ← عام ← تحديث البرنامج ← التحديثات التلقائية.", "فعّل تحديث التطبيقات تلقائيًا من متجر جوجل بلاي أو آب ستور، واحذف كل تطبيق لم تستخدمه في آخر ثلاثة أشهر.", "على ويندوز: الإعدادات ← Windows Update ← تحديثات اختيارية، وثبّت تحديثات التعريفات أيضًا، وأعد التشغيل عند الطلب لا لاحقًا.", "على ماك: إعدادات النظام ← عام ← تحديث البرنامج، وفعّل «تحديثات الأمان تلقائيًا».", "حدّث المتصفح والإضافات يدويًا مرة في الأسبوع: في كروم اكتب chrome://settings/help، وفي فايرفوكس القائمة ← تعليمات ← حول فايرفوكس.", "حدّث الراوتر: افتح لوحة الإدارة (غالبًا 192.168.1.1) وابحث عن Firmware Update، أو فعّل التحديث التلقائي من إعدادات الشركة المصنّعة.", "حدّث برامج المكتب والأجهزة الذكية (كاميرات، تلفزيون، ساعة) من تطبيق الشركة، فهي أكثر ما يُنسى وأسهل ما يُخترق.", "شغّل فحصًا سريعًا بعد كل تحديث كبير، واحذف الإضافات والبرامج التي لم تعد تستخدمها بدل تعطيلها فقط."], "note": "معظم الاختراعات الكبرى استغلت ثغرة كانت الشركة قد أصلحتها قبل شهور. التأخير في التحديث هو الثغرة الحقيقية."}, {"icon": "💾", "title": "النسخ الاحتياطي: قاعدة 3-2-1", "steps": ["طبّق قاعدة 3-2-1: ثلاث نسخ من البيانات، على وسيطين مختلفين، ونسخة واحدة خارج المكان (خارج المنزل أو في سحابة).", "احتفظ بنسخة على قرص خارجي غير متصل بالإنترنت دائمًا، وفصله بعد كل نسخة، لأن الفدية تشفّر كل قرص موصول.", "احتفظ بنسخة سحابية: Google Drive أو OneDrive أو iCloud، مع تفعيل النسخ الاحتياطي الكامل للهاتف (الصور، جهات الاتصال، تطبيقات واتساب).", "على ويندوز: الإعدادات ← الحساب ← خيارات النسخ الاحتياطي، أو استخدم أداة مثل Macrium Reflect أو Veeam Agent لعمل صورة كاملة للنظام.", "على ماك: Time Machine إلى قرص خارجي، مع نسخة iCloud إضافية للملفات المهمة.", "في واتساب: الإعدادات ← المحادثات ← النسخ الاحتياطي ← النسخ الاحتياطي المشفّر من طرف إلى طرف، واختر كلمة مرور قوية لا تفقدها.", "اختبر الاستعادة فعليًا: استعد ملفًا واحدًا ومجلدًا كاملًا كل ثلاثة أشهر. النسخة التي لم تُجرَّب ليست نسخة احتياطية.", "احتفظ بنسخة من المستندات الحساسة (جواز، بطاقة، عقود، شهادات) مشفّرة بكلمة مرور على السحابة، وفكّر في نسخة ورقية في مكان آمن."], "note": "الفدية لا تسرق بياناتك فقط، بل تقفلها. النسخة غير المتصلة بالإنترنت هي الفرق بين خسارة يوم وخسارة كل شيء."}, {"icon": "🎣", "title": "التصيّد والروابط المشبوهة", "steps": ["لا تضغط رابطًا في رسالة تطلب منك تسجيل الدخول أو تأكيد بيانات أو دفعًا عاجلًا. افتح الموقع بكتابة عنوانه بنفسك أو من التطبيق الرسمي.", "اقرأ النطاق من اليمين قبل النقطة الأخيرة: في «apple.id-secure.com» النطاق الحقيقي هو id-secure.com وليس آبل. علامة القفل في المتصفح لا تعني أن الموقع صادق.", "تحقق من المُرسل بالنقر على اسمه لعرض البريد الكامل، وابحث عن أخطاء في النطاق أو حروف مشابهة (rn بدل m، أو 0 بدل o).", "قبل فتح أي رابط مشبوه، افحصه في urlscan.io أو VirusTotal، أو أرسله إلى Sucuri SiteCheck، ولا تفتحه من هاتفك مباشرة.", "لا تفتح مرفقات بامتداد exe أو scr أو js أو zip بكلمة مرور، ولا تفعّل «تحرير المحتوى» في ملفات وورد وPDF وصلت من مجهول.", "عند أي طلب مالي أو تغيير بيانات بنكية، تحقّق بقناة أخرى: اتصل برقم تعرفه مسبقًا، ولا ترد على رقم ورد في الرسالة.", "فعّل ميزة «التحقق من الروابط» في متصفحك أو برنامج الحماية، وفعّل تحذير الروابط الخطرة في واتساب (الإعدادات ← الخصوصية ← الحماية المتقدمة).", "إن ضغطت الرابط وأدخلت بياناتك، غيّر كلمة المرور فورًا من جهاز آخر، وأخرج كل الجلسات، وفعّل المصادقة الثنائية، وأبلغ البنك إن كانت بيانات بطاقة."], "note": "التصيّد اليوم لا يحتوي أخطاء إملائية واضحة؛ قد يكون رسالة من «مديرك» أو «البنك» بنبرة هادئة. القاعدة: لا بيانات قبل تحقق مستقل."}, {"icon": "📶", "title": "الواي فاي العام والشبكات غير الموثوقة", "steps": ["لا تسجّل الدخول إلى البريد أو البنك على شبكة واي فاي عامة إلا عبر اتصال مشفّر: استخدم VPN موثوقًا (Proton VPN أو Mullvad) قبل أي تسجيل دخول.", "أغلق «الاتصال التلقائي بالشبكات المفتوحة» في إعدادات الهاتف، واحذف الشبكات المحفوظة القديمة، وفعّل «اسأل قبل الانضمام».", "تحقق من اسم الشبكة الحقيقي مع صاحب المكان، فشبكات مثل «Cafe_Free_WiFi» قد تكون شبكة مزيفة تعترض اتصالك.", "تأكد أن الموقع يستخدم HTTPS قبل إدخال أي بيانات، ولو ظهر تحذير شهادة فاخرج فورًا ولا تتجاوزه.", "أوقف المشاركة (AirDrop وNearby Share وBluetooth) في الأماكن العامة، فهي قنوات شائعة للإرسال الخبيث القريب.", "بعد الاستخدام، اختر «نسيان الشبكة» من إعدادات الواي فاي حتى لا يعود الهاتف إليها تلقائيًا.", "في المنزل: غيّر كلمة مرور الراوتر الافتراضية، استخدم WPA2/WPA3، وأوقف WPS ولوحة الإدارة عن بعد، وأنشئ شبكة ضيوف منفصلة للأجهزة الذكية.", "راجع الأجهزة المتصلة بالراوتر كل شهر من لوحة الإدارة، واحذف أي جهاز لا تعرفه."], "note": "الشبكة العامة ليست آمنة بحكم أنها تحتاج كلمة مرور في المقهى؛ من يعرف الكلمة يستطيع أيضًا مراقبة جزء من الحركة."}, {"icon": "📱", "title": "أذونات التطبيقات على الهاتف", "steps": ["افتح إعدادات الهاتف ← التطبيقات ← أذونات (أو الخصوصية ← مدير الأذونات)، وراجع كل إذن على حدة: الموقع، الكاميرا، الميكروفون، جهات الاتصال، الرسائل، الصور.", "أعطِ إذن الموقع «أثناء الاستخدام فقط» لكل تطبيق، وامنع «دائمًا» إلا لتطبيقات الملاحة التي تحتاجها فعلًا.", "امنع الميكروفون والكاميرا عن أي تطبيق لا يحتاجهما للعمل، وراجع شريط المؤشر العلوي الذي يظهر عند التشغيل.", "أغلق الوصول إلى «كل الصور» واختر الصور المحددة فقط للتطبيقات التي تحتاج صورة واحدة.", "احذف التطبيقات التي تطلب أذونات لا تناسب وظيفتها: تطبيق مصباح يطلب جهات الاتصال أو رسائل SMS هو تطبيق تجسس.", "نزّل التطبيقات من المتاجر الرسمية فقط، وتجنّب ملفات APK من مواقع وروابط تيليجرام، وتحقق من المطوّر وعدد التنزيلات والتقييمات.", "راجع «التطبيقات التي لديها وصول إلى حسابك» في جوجل (myaccount.google.com/permissions) وفيسبوك، وأزل كل تطبيق قديم.", "فعّل «Play Protect» في أندرويد و«قفل التطبيقات» أو «الوضع المقيّد» في آيفون، وراجع التطبيقات الإدارية (Device Admin) وأزل أي تطبيق غريب."], "note": "التطبيق الذي لا تحتاجه هو ثغرة مجانية على هاتفك. الأذونات تُمنح مرة وتُنسى سنوات."}, {"icon": "🔐", "title": "حماية حسابات جوجل وفيسبوك وواتساب", "steps": ["جوجل: افتح myaccount.google.com/security-checkup ونفّذ كل توصية، ثم راجع «الأجهزة» واخرج من كل جهاز لا تعرفه.", "جوجل: الإعدادات ← الأمان ← طرق استرداد الحساب، واحذف أرقامًا قديمة، وأضف رقمًا حاليًا وبريدًا احتياطيًا تملكه فعلًا.", "جوجل: فعّل «الوصول إلى الحساب» (تنبيهات تسجيل الدخول) و«التنبيهات الأمنية» على الهاتف، وراجع «الوصول إلى التطبيقات» وأزل ما لا تعرفه.", "فيسبوك: الإعدادات ← كلمة المرور والأمان ← «أين سجّلت الدخول»، ثم اختر «تسجيل الخروج من كل الأجهزة» عند أي شك، وفعّل التنبيهات لتسجيل الدخول غير المعتاد.", "فيسبوك: راجع «التطبيقات والمواقع» و«الأصدقاء القدامى» وأزل كل تطبيق لم تستخدمه، وحدّد من يمكنه العثور عليك بالبريد أو الهاتف.", "واتساب: فعّل «التحقق بخطوتين» و«النسخ الاحتياطي المشفّر»، وراجع «الأجهزة المرتبطة» واخرج من أي جهاز لا تعرفه، وأغلق «إضافة إلى المجموعات» للغرباء.", "واتساب: فعّل «قفل الشاشة» (بصمة) و«الرسائل المؤقتة» في المحادثات الحساسة، ولا تشارك رمز التسجيل المكوّن من ستة أرقام مع أي شخص.", "أي حساب مخترق: غيّر كلمة المرور من جهاز نظيف، أخرج كل الجلسات، راجع البريد الاحتياطي ورقم الهاتف، أبلغ الأصدقاء باختصار، وأبلغ المنصة."], "note": "أخطر اختراق لحساب واتساب يبدأ بمكالمة «أنا من الدعم، اقرأ لي الرمز». الرمز هو مفتاح حسابك، لا يُقرأ لأحد."}, {"icon": "🔒", "title": "تشفير الملفات والأقراص", "steps": ["شفّر قرص الحاسب بالكامل: ويندوز ← إعدادات ← الخصوصية والأمان ← تشفير الجهاز (BitLocker) مع حفظ مفتاح الاسترداد في حساب مايكروسوفت أو ورقة آمنة.", "ماك: إعدادات النظام ← الخصوصية والأمان ← FileVault ← تشغيل، واحفظ مفتاح الاسترداد في مكان منفصل.", "أندرويد وآيفون: التشفير مفعّل افتراضيًا مع قفل الشاشة؛ لا تعطّل قفل الشاشة أبدًا، واستخدم رمزًا من ستة أرقام على الأقل.", "للملفات الحساسة (عقود، صور هوية، نسخ احتياطية): ضعها في حاوية VeraCrypt أو في مجلد Cryptomator قبل رفعها إلى السحابة.", "لإرسال ملف بكلمة مرور: اضغطه بصيغة 7z مع تشفير AES-256 وكلمة مرور قوية، وأرسل كلمة المرور بقناة مختلفة عن الملف (مكالمة أو رسالة أخرى).", "للبريد والتوقيع الرقمي استخدم GnuPG أو age عند الحاجة إلى تحقق من هوية المُرسل وسلامة المحتوى.", "على فلاشة USB: استخدم مشفّرًا للأجهزة أو حاوية VeraCrypt، ولا تترك بيانات حساسة على فلاشة غير مشفّرة.", "احتفظ بمفتاح استرداد واحد على الأقل في مكان مادي منفصل عن الجهاز، لأن فقدان المفتاح مع تعطّل الجهاز يعني فقدان البيانات نهائيًا."], "note": "التشفير يحمي الملف عند سرقة الجهاز أو القرص. أما النسخ الاحتياطي فيحميه عند الحذف أو الفدية. الاثنان معًا، لا أحدهما."}, {"icon": "🚨", "title": "الابتزاز والفدية: ماذا تفعل بالترتيب", "steps": ["لا تدفع. الدفع لا يضمن استعادة الملفات، ويثبت أنك هدف مربح ويجلب طلبات جديدة.", "افصل الجهاز المصاب عن الشبكة فورًا (اسحب كابل الشبكة وأغلق الواي فاي)، ولا توصله بأي قرص أو فلاشة.", "احفظ الأدلة قبل أي إصلاح: صور شاشة لرسالة الفدية، اسم ملف ملاحظة الفدية، عناوين المحافظ أو الحسابات المطلوبة، وسجل المحادثة إن وجد.", "أبلغ الجهات المختصة: الشرطة أو وحدة الجرائم الإلكترونية في بلدك، وجهة العمل إن كان الجهاز مرتبطًا بها، والمنصة التي حدث عليها الابتزاز.", "إن كان الابتزاز بصور أو محادثات: أوقف التواصل بعد حفظ الأدلة، أغلق الحساب أو اجعله خاصًا، واطلب من المنصة الإبلاغ عن الحساب (Report) مع الأدلة.", "غيّر كلمات المرور من جهاز آخر نظيف، فعّل المصادقة الثنائية، وأخرج كل الجلسات، وراجع الأجهزة المرتبطة والوصول إلى التطبيقات.", "استعد الملفات من نسخة احتياطية غير متصلة. إن لم توجد نسخة، جرّب أدوات فك التشفير المنشورة من الشركات الأمنية (No More Ransom) بعد تحديد نوع الفدية من امتداد الملفات.", "أعد تثبيت النظام من جديد على الجهاز المصاب بدل تنظيفه، ثم ثبّت التحديثات، وراجع كيف دخل المهاجم (رابط، مرفق، كلمة مرور مسروقة، أو خدمة مكشوفة)."], "note": "الابتزاز يعتمد على الخوف والوقت. التصرف الهادئ بالترتيب أعلاه يقلّل الضرر أكثر من أي رد فعل سريع."}, {"icon": "🧒", "title": "حماية الأطفال على الإنترنت", "steps": ["اتفق مع الطفل على قواعد واضحة قبل المراقبة: ما يُشارك، من يُضاف، ومتى يُبلّغ عن شيء مزعج، وأن الإبلاغ لن يعرّضه للعقاب.", "اضبط جهاز الطفل بحساب طفل: Google Family Link لأندرويد، أو «عائلة آبل» ووقت الشاشة، أو Microsoft Family Safety لويندوز وإكس بوكس.", "حدّد وقت الشاشة بجدول واقعي (مثلًا ساعتان يوميًا في أيام الدراسة)، وفعّل «وقت النوم» لإيقاف الأجهزة ليلًا.", "فعّل تصفية المحتوى في متصفح الطفل وفي شبكة المنزل، وراجع «بحث آمن» في جوجل ويوتيوب (YouTube Restricted Mode) وثبّته.", "راجع التطبيقات المثبّتة والألعاب بانتظام، وتأكد من عمر اللعبة وتقييمها، وأوقف المشتريات داخل التطبيقات بكلمة مرور.", "اجعل الحسابات خاصة: لا اسم حقيقي كامل، لا مدرسة، لا موقع، لا رقم هاتف، ولا صور شخصية في الملف العام.", "علّم الطفل ثلاث قواعد: لا تُرسل صورة أو معلومة لشخص لا تعرفه، لا تلتقِ بمن تعرّفت عليه عبر الإنترنت، وأخبر شخصًا بالغًا فورًا عند أي تهديد.", "عند أي تهديد أو استغلال: احفظ الأدلة، لا تحذف المحادثة، أبلغ المنصة والجهة المختصة، واطلب دعمًا نفسيًا للطفل بدل اللوم."], "note": "المراقبة بلا حوار تُعلّم الطفل الإخفاء. الحوار مع إعدادات تقنية واضحة هو ما يحمي فعلًا."}, {"icon": "👣", "title": "بصمتك الرقمية: ما يعرفه الإنترنت عنك", "steps": ["ابحث عن اسمك الكامل بين علامتي تنصيص في جوجل وبنج وفيسبوك، وسجّل كل نتيجة تخصّك أو تخص عملك.", "افحص بريدك في haveibeenpwned.com، واعرف أي تسريب كشف بياناتك، وغيّر كلمات المرور المتأثرة.", "راجع إعدادات الخصوصية في كل منصة: من يرى منشوراتك، من يجدك بالهاتف أو البريد، ومن يستطيع رؤية قائمة أصدقائك وصورك القديمة.", "أزل بياناتك من مواقع الناس (People Search): استخدم خدمة مثل JustDeleteMe أو طلب الإزالة المباشر، وابدأ بالنتائج التي تحتوي عنوانك أو رقمك.", "أوقف مشاركة الموقع في الصور: احذف البيانات الوصفية (EXIF) بأداة ExifTool قبل النشر، وأوقف «الموقع الدقيق» في إعدادات الكاميرا والتطبيقات.", "لا تنشر صور أطفالك بوجوههم أو بيانات مدرستهم، ولا صور جوازات أو بطاقات أو شاشات فيها أرقام أو بريد.", "استخدم عنوان بريد بديل (SimpleLogin) للتسجيل في المواقع والخدمات غير الضرورية، لتعرف من يبيع بياناتك وتوقف رسائل المزعجة.", "احذف الحسابات القديمة التي لا تستخدمها عبر JustDeleteMe، لأن الحساب المهجور يبقى ثغرة مفتوحة باسمك."], "note": "لا يمكن محو كل أثر، لكن يمكن تقليل ما يُجمع عنك سنويًا. راجع بصمتك مرة كل ستة أشهر كأنك تراجع كشف حساب."}, {"icon": "💳", "title": "الاحتيال المالي والتسوق الآمن", "steps": ["لا تحوّل أموالًا لشخص أو متجر لم تتحقق منه: افحص الموقع في ScamAdviser وURLVoid وVirusTotal قبل الدفع، وابحث عن اسم المتجر مع كلمة «احتيال» أو «نصب».", "ادفع ببطاقة ائتمانية أو خدمة وسيطة (PayPal) بدل التحويل المباشر أو بطاقات الهدايا، لأن الاسترداد ممكن في الأولى ومستحيل في الأخيرة.", "لا تشترِ من روابط إعلانات في تيك توك أو فيسبوك قبل فحص النطاق، فالانتحال يستخدم صور علامات تجارية حقيقية بأسعار مغرية.", "في البنك: فعّل تنبيهات كل عملية، وحدّد سقفًا للمشتريات عبر الإنترنت، وفعّل «تجميد البطاقة» عند الحاجة.", "لا تُعطِ رمز التحقق (OTP) لأي متصل يزعم أنه من البنك، ولا تدخل بيانات البطاقة في صفحة وصلت إليها من رابط رسالة.", "افحص كشوف الحساب شهريًا، وأبلغ البنك فور أي عملية لا تعرفها، واطلب إصدار بطاقة جديدة بدل الاكتفاء بالإيقاف.", "للمشاريع والأعمال: تحقّق من تغيير بيانات الحساب البنكي لمورّد بقناة هاتفية تعرفها مسبقًا، فاحتيال الفواتير يستهدف الشركات أكثر من الأفراد."], "note": "المحتال يبيع لك شعور الأمان: موقع أنيق، خصم كبير، وضغط زمني. أوقف الضغط الزمني أولًا، ثم افحص."}];
+</script>
+<script>
+/* ===== الكبسولة الرقمية — واجهة المستخدم ===== */
+(function () {
+  'use strict';
+
+  var STORE_FAVS = 'kapsula_favs';
+  var TAG_LABEL = { free: 'مجاني', paid: 'مدفوع', oss: 'مفتوح المصدر' };
+  var TAG_CLASS = { free: 'free', paid: 'paid', oss: 'oss' };
+
+  /* أيقونات SVG خطية (تعمل على كل الأجهزة دون الاعتماد على خطوط الرموز) */
+  var SVG = {
+    shield: '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/>',
+    'shield-check': '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+    star: '<path d="M12 4l2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7z"/>',
+    power: '<path d="M12 4v7"/><path d="M7.5 7a7 7 0 1 0 9 0"/>',
+    'arrow-up': '<path d="M12 19V5"/><path d="M6 11l6-6 6 6"/>',
+    external: '<path d="M9 6h9v9"/><path d="M18 6L8 18"/>',
+    chat: '<path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v3l4-3h9a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/>',
+    pen: '<path d="M4 20l4-1 10-10-3-3L5 16l-1 4z"/><path d="M14 6l4 4"/>',
+    image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',
+    film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>',
+    code: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/>',
+    gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+    flask: '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 5l3 3"/>',
+    lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    network: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4M12 11l-6 5M12 11l6 5"/>',
+    bug: '<circle cx="12" cy="13" r="5"/><path d="M12 8V5M7 10L4 8M17 10l3-2M7 16l-3 2M17 16l3 2M7 13H4M17 13h3"/>',
+    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+    eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>',
+    child: '<circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/>',
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/>',
+    user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+    link: '<path d="M10 14a4 4 0 0 1 0-6l2-2a4 4 0 0 1 6 6l-1 1"/><path d="M14 10a4 4 0 0 1 0 6l-2 2a4 4 0 0 1-6-6l1-1"/>'
+  };
+
+  var CAT_ICON = {
+    'محادثة': 'chat', 'بحث': 'search', 'كتابة': 'pen', 'صور': 'image', 'فيديو': 'film',
+    'صوت': 'mic', 'برمجة': 'code', 'إنتاجية': 'gear',
+    'فحص الملفات والروابط': 'flask', 'كلمات المرور': 'key', 'المصادقة الثنائية': 'shield-check',
+    'التشفير': 'lock', 'الشبكات': 'network', 'تحليل البرمجيات الخبيثة': 'bug',
+    'اختبار الاختراق': 'target', 'الخصوصية': 'eye', 'حماية الأطفال': 'child',
+    'التعلّم والأخبار': 'book', 'حماية الحسابات': 'user'
+  };
+
+  function icon(name, extraClass) {
+    var body = SVG[name] || SVG.link;
+    return '<svg class="ic ' + (extraClass || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+
+  function hydrateIcons(root) {
+    var nodes = (root || document).querySelectorAll('[data-icon]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].innerHTML = icon(nodes[i].getAttribute('data-icon'));
+    }
+  }
+
+  var state = {
+    data: { ai: [], cyber: [] },
+    favs: [],
+    query: '',
+    filter: 'all',
+    ready: false
+  };
+
+  var el = {};
+
+  /* ---------- أدوات مساعدة ---------- */
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function safeGet(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+
+  function safeSet(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* التخزين معطّل */ }
+  }
+
+  function sessionGet(key) {
+    try { return window.sessionStorage.getItem(key) || ''; } catch (e) { return ''; }
+  }
+
+  function sessionSet(key, value) {
+    try { window.sessionStorage.setItem(key, value); } catch (e) { /* تجاهل */ }
+  }
+
+  function sessionClear(key) {
+    try { window.sessionStorage.removeItem(key); } catch (e) { /* تجاهل */ }
+  }
+
+  function toast(msg) {
+    var t = el.toast;
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- بوابة الكود: مقارنة هاش فقط (نسخة ثابتة) ---------- */
+  var STORE_UNLOCK = 'kapsula_unlocked';
+  var SALT = 'kapsula-2026::';
+  var CODE_HASH = '30e774e3911bd1b161fed868964f9d1653ff445367700021f499167bc02bb45c';
+
+  /* SHA-256 نقي بالجافاسكربت — يعمل حتى عند فتح الملف محليًا بلا crypto.subtle */
+  function sha256Fallback(text) {
+    var bytes = unescape(encodeURIComponent(text));
+    function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+    var K = [], H = [], maxWord = Math.pow(2, 32), result = '', words = [], i, j;
+    var composite = {}, counter = 0, candidate = 2;
+    while (counter < 64) {
+      if (!composite[candidate]) {
+        for (i = 0; i < 313; i += candidate) composite[i] = candidate;
+        H[counter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+        K[counter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+      candidate++;
+    }
+    var bitLen = bytes.length * 8;
+    bytes += '\x80';
+    while (bytes.length % 64 - 56) bytes += '\x00';
+    for (i = 0; i < bytes.length; i++) {
+      words[i >> 2] |= bytes.charCodeAt(i) << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = (bitLen / maxWord) | 0;
+    words[words.length] = bitLen;
+    for (j = 0; j < words.length;) {
+      var w = words.slice(j, j += 16), oldHash = H.slice(0);
+      for (i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2], a = H[0], e = H[4];
+        var temp1 = H[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & H[5]) ^ ((~e) & H[6])) + K[i] +
+          (w[i] = i < 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] +
+            (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & H[1]) ^ (a & H[2]) ^ (H[1] & H[2]));
+        H = [(temp1 + temp2) | 0].concat(H);
+        H[4] = (H[4] + temp1) | 0;
+      }
+      for (i = 0; i < 8; i++) H[i] = (H[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        var b = (H[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? '0' : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  function sha256(text) {
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      try {
+        var data = new TextEncoder().encode(text);
+        return window.crypto.subtle.digest('SHA-256', data).then(function (buf) {
+          var arr = new Uint8Array(buf), out = '';
+          for (var i = 0; i < arr.length; i++) out += ('0' + arr[i].toString(16)).slice(-2);
+          return out;
+        }).catch(function () { return sha256Fallback(text); });
+      } catch (e) { return Promise.resolve(sha256Fallback(text)); }
+    }
+    return Promise.resolve(sha256Fallback(text));
+  }
+
+  function isUnlocked() { return sessionGet(STORE_UNLOCK) === '1'; }
+
+  function loadLocalData() {
+    var d = window.KAPSULA_DATA || {};
+    state.data.ai = d.ai || [];
+    state.data.cyber = d.cyber || [];
+  }
+
+  function showGate(message) {
+    el.gate.classList.remove('hidden');
+    el.app.classList.add('hidden');
+    document.body.classList.add('locked');
+    if (message) setGateMessage(message, false);
+    var input = $('voucherInput');
+    if (input) { input.value = ''; input.focus(); }
+  }
+
+  function setGateMessage(text, ok) {
+    el.gateMsg.textContent = text || '';
+    el.gateMsg.className = 'gate-msg' + (ok ? ' ok' : '');
+  }
+
+  function resetGateButton() {
+    el.gateBtn.disabled = false;
+    el.gateBtn.textContent = 'دخول';
+  }
+
+  function submitVoucher() {
+    var code = ($('voucherInput').value || '').trim();
+    if (code.length < 3) {
+      setGateMessage('أدخل كود الدخول أولًا.', false);
+      return;
+    }
+    el.gateBtn.disabled = true;
+    el.gateBtn.innerHTML = '<span class="spinner"></span>جارٍ التحقق...';
+    setGateMessage('', true);
+    sha256(SALT + code).then(function (hex) {
+      if (hex === CODE_HASH) {
+        sessionSet(STORE_UNLOCK, '1');
+        loadLocalData();
+        enterApp();
+      } else {
+        resetGateButton();
+        setGateMessage('كود الدخول غير صحيح.', false);
+      }
+    });
+  }
+
+  function enterApp() {
+    el.gate.classList.add('hidden');
+    el.app.classList.remove('hidden');
+    document.body.classList.remove('locked');
+    if (!state.ready) {
+      buildChips();
+      bindAppEvents();
+      renderTips();
+      state.ready = true;
+    }
+    renderAll();
+    animateCounters();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function logout() {
+    sessionClear(STORE_UNLOCK);
+    state.data = { ai: [], cyber: [] };
+    state.query = '';
+    state.filter = 'all';
+    if ($('q')) $('q').value = '';
+    showGate('تم تسجيل الخروج.');
+    resetGateButton();
+  }
+
+  /* ---------- الفلاتر ---------- */
+  function categories() {
+    var seen = {};
+    var list = [];
+    state.data.ai.concat(state.data.cyber).forEach(function (item) {
+      if (!seen[item.cat]) { seen[item.cat] = true; list.push(item.cat); }
+    });
+    return list;
+  }
+
+  function countFor(filter) {
+    if (filter === 'all') return state.data.ai.length + state.data.cyber.length;
+    if (filter === 'fav') {
+      return state.data.ai.concat(state.data.cyber).filter(function (i) {
+        return state.favs.indexOf(i.id) !== -1;
+      }).length;
+    }
+    return state.data.ai.concat(state.data.cyber).filter(function (i) { return i.cat === filter; }).length;
+  }
+
+  function buildChips() {
+    var chips = [{ key: 'all', label: 'كل الأدوات' }, { key: 'fav', label: '⭐ المفضلة' }];
+    categories().forEach(function (c) { chips.push({ key: c, label: c }); });
+    el.chips.innerHTML = chips.map(function (c) {
+      return '<button class="chip' + (c.key === 'all' ? ' active' : '') + '" data-filter="' + esc(c.key) + '">' +
+        esc(c.label) + '<span class="n" data-count="' + esc(c.key) + '"></span></button>';
+    }).join('');
+  }
+
+  function refreshChipCounts() {
+    var nodes = el.chips.querySelectorAll('[data-count]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-count');
+      var n = countFor(key);
+      nodes[i].textContent = n > 0 ? String(n) : '';
+    }
+  }
+
+  function setFilter(key) {
+    state.filter = key;
+    var chips = el.chips.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle('active', chips[i].getAttribute('data-filter') === key);
+    }
+    renderAll();
+  }
+
+  /* ---------- العرض ---------- */
+  function matches(item) {
+    if (state.filter === 'fav' && state.favs.indexOf(item.id) === -1) return false;
+    if (state.filter !== 'all' && state.filter !== 'fav' && item.cat !== state.filter) return false;
+    var q = state.query.trim().toLowerCase();
+    if (!q) return true;
+    var hay = (item.name + ' ' + item.desc + ' ' + item.cat + ' ' + (TAG_LABEL[item.tag] || '')).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  function cardHtml(item, section) {
+    var isFav = state.favs.indexOf(item.id) !== -1;
+    return '' +
+      '<article class="card" data-id="' + esc(item.id) + '">' +
+        '<div class="card-top">' +
+          '<div class="card-ico">' + icon(CAT_ICON[item.cat] || 'link') + '</div>' +
+          '<div>' +
+            '<h3>' + esc(item.name) + '</h3>' +
+            '<div class="cat">' + esc(item.cat) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<p>' + esc(item.desc) + '</p>' +
+        '<div class="card-foot">' +
+          '<span class="tag ' + (TAG_CLASS[item.tag] || 'free') + '">' + esc(TAG_LABEL[item.tag] || 'مجاني') + '</span>' +
+          '<button class="fav' + (isFav ? ' on' : '') + '" data-fav="' + esc(item.id) + '" ' +
+            'aria-label="' + (isFav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة') + '" ' +
+            'title="' + (isFav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة') + '">' + icon('star') + '</button>' +
+          '<a class="visit" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">زيارة الموقع ' + icon('external') + '</a>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderSection(sectionKey, items, gridEl, countEl, sectionEl) {
+    var visible = items.filter(matches);
+    gridEl.innerHTML = visible.map(function (i) { return cardHtml(i, sectionKey); }).join('');
+    countEl.textContent = String(visible.length);
+    if (sectionEl) sectionEl.classList.toggle('hidden', visible.length === 0);
+    return visible.length;
+  }
+
+  function renderAll() {
+    var aiCount = renderSection('ai', state.data.ai, el.aiGrid, el.aiCount, el.aiSection);
+    var secCount = renderSection('sec', state.data.cyber, el.secGrid, el.secCount, el.secSection);
+
+    var total = aiCount + secCount;
+    el.qcount.textContent = String(total);
+
+    var empty = el.empty;
+    if (total === 0) {
+      empty.classList.remove('hidden');
+      if (state.filter === 'fav' && !state.query.trim()) {
+        el.emptyTitle.textContent = 'لا توجد أدوات في المفضلة بعد';
+        el.emptyText.textContent = 'اضغط النجمة ☆ على أي أداة لتحفظها هنا وترجع إليها بسرعة.';
+      } else if (state.query.trim()) {
+        el.emptyTitle.textContent = 'لا نتائج مطابقة';
+        el.emptyText.textContent = 'جرّب كلمة أقصر أو بالإنجليزية، أو اختر تصنيفًا آخر من الفلاتر.';
+      } else {
+        el.emptyTitle.textContent = 'لا أدوات في هذا التصنيف';
+        el.emptyText.textContent = 'اختر تصنيفًا آخر أو اعرض كل الأدوات.';
+      }
+    } else {
+      empty.classList.add('hidden');
+    }
+    refreshChipCounts();
+  }
+
+  /* ---------- المفضلة ---------- */
+  function toggleFav(id) {
+    var idx = state.favs.indexOf(id);
+    if (idx === -1) { state.favs.push(id); toast('أُضيفت الأداة إلى المفضلة'); }
+    else { state.favs.splice(idx, 1); toast('أُزيلت من المفضلة'); }
+    safeSet(STORE_FAVS, state.favs);
+    renderAll();
+  }
+
+  /* ---------- النصائح ---------- */
+  function renderTips() {
+    var tips = window.KAPSULA_TIPS || [];
+    el.tipsGrid.innerHTML = tips.map(function (tip, i) {
+      var steps = tip.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+      var note = tip.note ? '<div class="note">' + esc(tip.note) + '</div>' : '';
+      return '' +
+        '<div class="tip">' +
+          '<button class="tip-head" data-tip="' + i + '">' +
+            '<span class="tip-num">' + (i + 1) + '</span>' +
+            '<h3>' + esc(tip.title) + '</h3>' +
+            '<span class="arrow">▼</span>' +
+          '</button>' +
+          '<div class="tip-body"><ol>' + steps + '</ol>' + note + '</div>' +
+        '</div>';
+    }).join('');
+    el.tipsCount.textContent = String(tips.length);
+  }
+
+  function toggleTip(index) {
+    var nodes = el.tipsGrid.querySelectorAll('.tip');
+    for (var i = 0; i < nodes.length; i++) {
+      if (i === index) nodes[i].classList.toggle('open');
+    }
+  }
+
+  /* ---------- العدادات المتحركة ---------- */
+  function animateCounters() {
+    var targets = [
+      { node: $('statTools'), value: state.data.ai.length + state.data.cyber.length },
+      { node: $('statCats'), value: categories().length },
+      { node: $('statTips'), value: (window.KAPSULA_TIPS || []).length }
+    ];
+    targets.forEach(function (t) {
+      if (!t.node) return;
+      var end = t.value;
+      var dur = 900;
+      var done = false;
+      t.node.textContent = String(end);           // القيمة النهائية مضمونة من أول لحظة
+      function finish() { done = true; t.node.textContent = String(end); }
+      setTimeout(finish, dur + 200);              // شبكة أمان لو توقفت الحركة
+      if (typeof requestAnimationFrame !== 'function') return;
+      var t0 = 0;
+      function step(now) {
+        if (done) return;
+        if (!t0) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        t.node.textContent = String(Math.round(end * eased));
+        if (p < 1) requestAnimationFrame(step); else finish();
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------- الأحداث ---------- */
+  function bindAppEvents() {
+    var debounce;
+    $('q').addEventListener('input', function (e) {
+      clearTimeout(debounce);
+      var val = e.target.value;
+      debounce = setTimeout(function () { state.query = val; renderAll(); }, 110);
+    });
+
+    el.chips.addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip');
+      if (btn) setFilter(btn.getAttribute('data-filter'));
+    });
+
+    document.addEventListener('click', function (e) {
+      var favBtn = e.target.closest('[data-fav]');
+      if (favBtn) { toggleFav(favBtn.getAttribute('data-fav')); return; }
+      var tipBtn = e.target.closest('[data-tip]');
+      if (tipBtn) { toggleTip(Number(tipBtn.getAttribute('data-tip'))); return; }
+      var reset = e.target.closest('[data-reset]');
+      if (reset) {
+        state.query = '';
+        $('q').value = '';
+        setFilter('all');
+        return;
+      }
+    });
+
+    $('favToggle').addEventListener('click', function () {
+      var on = state.filter !== 'fav';
+      $('favToggle').classList.toggle('on', on);
+      setFilter(on ? 'fav' : 'all');
+    });
+
+    $('logoutBtn').addEventListener('click', logout);
+
+    var toTop = $('toTop');
+    toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    window.addEventListener('scroll', function () {
+      toTop.classList.toggle('show', window.scrollY > 600);
+    }, { passive: true });
+
+  }
+
+  /* ---------- بدء التشغيل ---------- */
+  function boot() {
+    el.gate = $('gate');
+    el.app = $('app');
+    el.gateMsg = $('gateMsg');
+    el.gateBtn = $('gateBtn');
+    el.chips = $('chips');
+    el.aiGrid = $('aiGrid');
+    el.secGrid = $('secGrid');
+    el.aiCount = $('aiCount');
+    el.secCount = $('secCount');
+    el.aiSection = $('aiSection');
+    el.secSection = $('secSection');
+    el.qcount = $('qcount');
+    el.empty = $('empty');
+    el.emptyTitle = $('emptyTitle');
+    el.emptyText = $('emptyText');
+    el.tipsGrid = $('tipsGrid');
+    el.tipsCount = $('tipsCount');
+    el.toast = $('toast');
+
+    hydrateIcons(document);
+
+    state.favs = safeGet(STORE_FAVS, []);
+    if (!Array.isArray(state.favs)) state.favs = [];
+
+    el.gateBtn.addEventListener('click', submitVoucher);
+    $('voucherInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); submitVoucher(); }
+    });
+
+    if (isUnlocked()) {
+      loadLocalData();
+      enterApp();
+    } else {
+      showGate('');
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+
+</script>
+</body>
+</html>
